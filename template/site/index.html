@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/leaflet.css">
+<style>
+body{margin:0;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;background:#1f4e5f;color:#fff}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);min-height:100vh}
+#map{min-height:70vh;background:#e8e5de;font:inherit;color:#222}#text{padding:32px max(3vw,16px)}
+h1{font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:0 0 12px}a{color:#ffd98a}#map a{color:#1f4e5f}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}#text{order:-1}}
+</style></head><body><main>
+<div id="map" role="application" aria-label="Map"></div>
+<div id="text"><h1>__TITLE__</h1><p>Write the main finding here. The three points are made-up sample data.</p>
+<p><a href="../">More GIS projects</a></p></div></main>
+<script src="../shared/leaflet.js"></script>
+<script>{
+const load=f=>fetch('data/'+f+'.geojson').then(r=>{if(!r.ok)throw Error(f);return r.json()});
+const map=L.map('map');map.attributionControl.addAttribution('Your data source');
+Promise.all([load('service_areas'),load('places')]).then(([areas,places])=>{
+ const a=L.geoJSON(areas,{style:{color:'#1f4e5f',weight:2,fillOpacity:.25}}).addTo(map);map.fitBounds(a.getBounds().pad(.1));
+ const label=t=>{const e=document.createElement('span');e.textContent=t;return e};
+ L.geoJSON(places,{pointToLayer:(f,p)=>L.circleMarker(p,{radius:7,color:'#fff',weight:2,fillColor:'#c8371e',fillOpacity:1}),
+  onEachFeature:(f,l)=>l.bindTooltip(label(f.properties.name),{permanent:true,direction:'right',offset:[8,0]})}).addTo(map);
+}).catch(e=>{document.getElementById('map').textContent='Could not load the data: '+e.message});
+}</script></body></html>

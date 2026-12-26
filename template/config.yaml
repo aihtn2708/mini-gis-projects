@@ -1,0 +1,3 @@
+# Every choice that shapes the result goes here, not in the code.
+crs: EPSG:32648          # a metric CRS for your area, UTM 48N covers most of Vietnam
+buffer_m: 400

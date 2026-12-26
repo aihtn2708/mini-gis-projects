@@ -1,0 +1,35 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt -r template/requirements.txt
+      - run: python -m pytest
+      - run: python scripts/build_site.py
+      - name: README table is up to date
+        run: git diff --exit-code README.md
+
+  projects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Rebuild and test each project
+        run: |
+          for p in projects/*/; do
+            echo "::group::$p"
+            (cd "$p" && pip install -q -r requirements.txt && python -m pipeline && python -m pytest) || exit 1
+            echo "::endgroup::"
+          done

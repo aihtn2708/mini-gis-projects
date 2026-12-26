@@ -1,0 +1,14 @@
+title: __TITLE__                     # a question works best
+slug: __SLUG__                       # web address: /__SLUG__/
+summary: One or two sentences with the main finding.
+area: City, Country
+date: __DATE__
+status: draft                        # drafts stay out of the gallery
+language: English
+tags: [vector]
+colour: "#1f4e5f"                    # background of the gallery band, dark enough for white text
+thumbnail: thumbnail.webp            # about 1500 x 1000 px
+thumbnail_alt: Describe the picture in one sentence
+sources:
+  - {name: Dataset name, licence: Licence, url: "https://example.org"}
+downloads: []                        # for example data/processed/layers.gpkg

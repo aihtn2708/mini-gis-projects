@@ -1,0 +1,4 @@
+geopandas
+pyogrio
+pyyaml
+pytest

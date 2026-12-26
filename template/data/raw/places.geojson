@@ -1,0 +1,5 @@
+{"type": "FeatureCollection", "features": [
+{"type": "Feature", "properties": {"name": "Sample A"}, "geometry": {"type": "Point", "coordinates": [106.6925, 10.7745]}},
+{"type": "Feature", "properties": {"name": "Sample B"}, "geometry": {"type": "Point", "coordinates": [106.6990, 10.7790]}},
+{"type": "Feature", "properties": {"name": "Sample C"}, "geometry": {"type": "Point", "coordinates": [106.7060, 10.7725]}}
+]}

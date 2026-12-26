@@ -1,0 +1,21 @@
+# built or rebuilt from the repo
+dist/
+projects/*/data/interim/
+template/data/interim/
+template/data/processed/*
+template/site/data/*
+!.gitkeep
+
+# local
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.qgz~
+*.gpkg-wal
+*.gpkg-shm
+
+# secrets
+.env
+*credentials*.json
