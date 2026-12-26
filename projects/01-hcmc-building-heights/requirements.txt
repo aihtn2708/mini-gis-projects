@@ -1,0 +1,9 @@
+numpy
+scipy
+pillow
+rasterio
+geopandas
+pyogrio
+pyyaml
+matplotlib
+pytest

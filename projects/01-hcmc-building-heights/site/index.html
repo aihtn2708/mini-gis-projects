@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tầng cao trung tâm Sài Gòn</title>
+<meta name="claude:search" content="Bản đồ tương tác số tầng nhà ở trung tâm TP.HCM năm 2023, đọc trực tiếp từ dữ liệu không gian. Người xem bật tắt lớp, đổi chiều cao mỗi tầng, chạm vào nhà để xem số liệu, rồi xem cách dữ liệu được xử lý và tổ chức. Building height web map, geospatial data project.">
+<meta name="description" content="Bản đồ tương tác số tầng nhà ở trung tâm TP.HCM, từ dữ liệu Google Open Buildings 2.5D năm 2023.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/leaflet.css">
+<style>
+:root{color-scheme:dark;--bg:#4a0010;--deep:#33000b;--ink:#fff6dc;--soft:#f0cfc0;--sun:#fdc741;--red:#dc2222;--park:#2f9e4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,3.6vw,46px);line-height:1.08;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,34px);line-height:1.18;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:16px;margin:22px 0 8px}p{margin:0 0 14px;max-width:66ch}a{color:var(--sun)}
+button,input{font-family:inherit;font-size:16px;line-height:1.3;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(32px,4.5vw,64px) max(4vw,16px)}.in{max-width:1240px;margin:auto}.soft{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#map{position:sticky;top:0;height:100vh;max-height:1100px;background:#e8e5de;font:inherit;isolation:isolate}
+#side{padding:clamp(24px,2.6vw,40px) max(2.6vw,16px)}
+.hot{display:grid;gap:6px;margin:0}
+.hot button{position:relative;overflow:hidden;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;background:var(--deep);border:0;border-radius:6px;padding:8px 14px;isolation:isolate}
+.hot i{position:absolute;inset:0 auto 0 0;background:var(--red);z-index:-1}.hot b{font-weight:800}
+#key{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#key button{background:none;border:0;padding:0;text-align:left;font-size:14px}#key i{display:block;height:22px;margin-bottom:6px;border-radius:2px;box-shadow:inset 0 0 0 1px #ffffff55}
+#key [aria-pressed=false]{opacity:.35}#key b{display:block}
+#layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#layers label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--sun);flex:none}input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
+.tag{white-space:nowrap;font-weight:600;font-size:13px;line-height:1.15;color:#2b2a28;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;transform:translate(-50%,-50%);position:absolute}
+.tag.park{color:#0e4a20;font-weight:800}.tag.ward{color:#5a564f;font-size:15px;font-weight:400}
+.tag.mark{transform:translate(10px,-50%)}.tag.mark::before{content:"";position:absolute;left:-15px;top:50%;width:7px;height:7px;margin-top:-5px;border:2px solid #2b2a28;border-radius:50%;background:#fff}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--deep);color:var(--ink);border-radius:6px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.45 "Be Vietnam Pro",system-ui,sans-serif}.leaflet-popup-content b{display:block;font-size:20px;line-height:1.25;color:var(--sun)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--soft)}.leaflet-container .leaflet-control-attribution,.leaflet-control-scale-line{font-size:13px;line-height:1.4}.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important;color:#2b2a28;background:#fff}
+#msg{position:absolute;inset:auto 12px 40px;z-index:900;background:var(--deep);padding:10px 14px;border-radius:6px;width:fit-content}
+@media(max-width:860px){.leaflet-control-scale{display:none}#top{grid-template-columns:minmax(0,1fr)}#map{position:relative;height:72vh}#intro{order:-1;padding-block:28px 16px}#side{display:contents}#intro,#ctl{padding-inline:16px}#ctl{padding-block:4px 28px}}
+</style>
+<section id="top">
+<div id="map" role="application" aria-label="Bản đồ số tầng nhà trung tâm TP.HCM"><div id="msg" role="status">Đang tải dữ liệu bản đồ…</div></div>
+<div id="side">
+<div id="intro"><h1>Trung tâm TP.HCM cao nhất ở đâu?</h1>
+<p>Ở trục Đồng Khởi – Nguyễn Huệ. Riêng phường Sài Gòn chiếm <span id="sg"></span> diện tích nhà từ 10 tầng trong khung bản đồ.</p></div>
+<div id="ctl">
+<h3>Năm điểm dày cao ốc nhất</h3>
+<p class="soft">Phần mặt đất có nhà từ 10 tầng, trong bán kính 150 m.</p>
+<div class="hot" id="hot"></div>
+<h3>Số tầng, theo tỷ lệ diện tích nhà</h3>
+<div id="key"></div>
+<h3><label for="fl">Mỗi tầng cao <span id="flv">3,3</span> m</label></h3>
+<input type="range" id="fl" min="3" max="4" step="0.1" value="3.3">
+<p class="soft">Kéo để xem bản đồ đổi màu ra sao khi giả định khác đi.</p>
+<h3>Lớp dữ liệu</h3>
+<div id="layers"></div>
+</div></div>
+</section>
+<style>
+#wards{background:var(--deep)}.w{display:grid;grid-template-columns:130px minmax(0,1fr) 150px;gap:6px 16px;align-items:center;margin-bottom:14px}
+.w b{font-size:17px}.bar{display:flex;height:36px;border-radius:4px;overflow:hidden}.bar i{display:block;box-shadow:inset -1px 0 #33000b}
+.w span{font-size:15px;color:var(--soft)}
+@media(max-width:700px){.w{grid-template-columns:minmax(0,1fr) auto}.w .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="wards"><div class="in">
+<h2>Tân Định và Xuân Hòa vẫn thấp tầng, phường Sài Gòn vươn cao</h2>
+<div id="wl"></div>
+<p class="soft">Màu giống chú thích trên bản đồ. Chỉ tính phần phường nằm trong khung bản đồ.</p>
+</div></section>
+<style>
+#how{background:#e8e5de;color:#2b2a28}#steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:26px 0 0}
+#steps img{display:block;width:100%;aspect-ratio:1;border-radius:6px}#steps b{display:block;font-size:18px;line-height:1.25;margin:12px 0 4px}#steps code{display:block;margin-top:8px;color:#8f0a24;font-size:14px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}code{overflow-wrap:anywhere}
+@media(max-width:900px){#steps{grid-template-columns:minmax(0,1fr)}#steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}#steps b{margin-top:0}}
+</style>
+<section class="band" id="how"><div class="in">
+<h2>Từ ảnh vệ tinh đến bản đồ</h2>
+<p>Cùng một góc phố quanh đường Nguyễn Huệ, qua từng bước xử lý.</p>
+<ol id="steps">
+<li><img src="img/step1.webp" alt="Chiều cao thô, thang xám"><div><b>Đọc chiều cao thô</b>Mỗi điểm ảnh là chiều cao nhà tính bằng mét. Càng sáng càng cao.<code>ingest</code></div></li>
+<li><img src="img/step2.webp" alt="Chiều cao sau khi lọc nhiễu"><div><b>Làm sạch</b>Bỏ tàu thuyền trên sông, lọc các đốm nhiễu ở mép nhà.<code>process</code></div></li>
+<li><img src="img/step3.webp" alt="Năm nhóm số tầng"><div><b>Chia nhóm tầng</b>Đổi mét ra tầng rồi xếp vào năm nhóm màu.<code>process</code></div></li>
+<li><img src="img/step4.webp" alt="Thêm đường, công viên và sông"><div><b>Ghép lớp nền</b>Thêm đường, công viên, sông và phường từ OpenStreetMap.<code>analyze</code></div></li>
+<li><img src="img/step5.webp" alt="Ô lưới 100 mét"><div><b>Tổng hợp và xuất web</b>Gộp thành ô 100 m, cụm cao tầng, số liệu phường rồi ghi file cho trang này.<code>analyze, web</code></div></li>
+</ol></div></section>
+<style>
+#data{background:#14532a}#data .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4}th{text-align:left;font-weight:600;color:#cfe8d3}td,th{padding:10px 14px 10px 0;border-bottom:1px solid #ffffff2e;vertical-align:top}
+td:first-child{font-weight:600}td small{display:block;font-size:13px;color:#cfe8d3;overflow-wrap:anywhere}.num,td:first-child small{white-space:nowrap}
+pre{margin:0;background:#0c3a1c;padding:18px;border-radius:6px;overflow-x:auto;font-size:13.5px;line-height:1.65}
+@media(max-width:900px){#data .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #ffffff2e}.stack td{border:0;padding:2px 0}}
+</style>
+<section class="band" id="data"><div class="in">
+<h2>Dữ liệu được tổ chức thế nào</h2>
+<p>Dữ liệu thô không bao giờ bị sửa. Mọi file phía sau đều được tạo lại bằng một lệnh, và bản đồ này đọc trực tiếp kết quả đó.</p>
+<div class="cols"><table class="stack"><thead><tr><th>Lớp</th><th>Nội dung</th><th>Kích thước</th></tr></thead><tbody id="cat"></tbody></table>
+<div><pre>01-hcmc-building-heights/
+├ config.yaml       mọi lựa chọn
+├ data/
+│ ├ raw/            bản gốc
+│ ├ interim/        trung gian
+│ └ processed/      kết quả
+├ pipeline/
+│ ├ ingest.py       đọc
+│ ├ process.py      làm sạch
+│ ├ analyze.py      phân tích
+│ ├ validate.py     đối chiếu
+│ ├ export_web.py   xuất web
+│ └ poster.py       bản in
+├ gee/  qgis/       công cụ GIS
+└ site/             trang này</pre>
+<p id="dl" hidden style="margin-top:18px">Tải về: <a href="downloads/hcmc_core.gpkg" download>GeoPackage</a>, <a href="downloads/height_m.tif" download>chiều cao</a>, <a href="downloads/floor_class.tif" download>nhóm tầng</a>.</p></div>
+</div></div></section>
+<style>#note .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:22px 0 26px}#note .g b{display:block;font-size:clamp(34px,4vw,50px);font-weight:800;line-height:1.1;color:var(--sun)}@media(max-width:700px){#note .g{grid-template-columns:minmax(0,1fr);gap:16px}}</style>
+<section class="band" id="note"><div class="in">
+<h2>Tin được đến đâu</h2>
+<div class="g" id="val"></div>
+<p>Số tầng là ước tính từ ảnh vệ tinh năm 2023, không phải số đo từng tòa. Dữ liệu gốc dừng ở 100 m, nên không thể xếp hạng các tòa cao nhất với nhau.</p>
+<p>Phần dưới 30 m được đọc từ lớp màu trong ứng dụng demo Earth Engine của Google. Phần từ 30 m được nội suy từ 740 điểm đo.</p>
+<p>Nguồn: <a href="https://sites.research.google/gr/open-buildings/temporal">Google Open Buildings 2.5D Temporal</a> (CC BY 4.0, đã xử lý lại). Công viên, đường, sông, phường: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</p>
+<p><a href="../">Xem các dự án GIS khác</a></p>
+</div></section>
+<script src="../shared/leaflet.js"></script>
+<script>{
+const $=i=>document.getElementById(i),vn=(n,d=1)=>n.toFixed(d).replace('.',','),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const get=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw Error(f);return r.json()};
+const pic=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error(u));i.src=u});
+const inside=(p,g)=>{const ring=r=>{let q=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[c,d]=r[j];if(b>p[1]!==d>p[1]&&p[0]<(c-a)*(p[1]-b)/(d-b)+a)q=!q}return q};return(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(P=>ring(P[0])&&!P.slice(1).some(ring))};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const start=async()=>{
+ const m=await get('meta.json'),st=m.stats,B=L.latLngBounds(m.bounds);
+ // text and charts, all from meta.json
+ $('sg').textContent=Math.round(st.saigon_ward_share_of_tall_pct)+'%';
+ $('hot').innerHTML=st.hotspots.map((h,i)=>`<button id="hot${i}"><i style="width:${h.tall_ground_pct*3}%"></i><span>${esc(h.name)}</span><b>${Math.round(h.tall_ground_pct)}%</b></button>`).join('');
+ $('wl').innerHTML=st.wards.map(w=>`<div class="w"><b>${esc(w.name)}</b><div class="bar">${m.colours.map((c,i)=>`<i style="width:${w['pct_class_'+(i+1)]}%;background:${c==='#6E0017'?'#a30d2b':c}"></i>`).join('')}</div><span>${vn(w.pct_class_4+w.pct_class_5)}% từ 10 tầng</span></div>`).join('');
+ $('cat').innerHTML=m.catalog.map(c=>`<tr><td>${esc(c.file.split(' / ').pop())}<small>${esc(c.file.includes('/')?'hcmc_core.gpkg':'GeoTIFF')}</small></td><td>${esc(c.what)}<small>${esc(c.fields.join(', '))}</small></td><td class="num">${esc(typeof c.records==='number'?c.records.toLocaleString('vi')+' đối tượng':c.records)}</td></tr>`).join('');
+ const v=m.validation;$('val').innerHTML=[[v.same_group+'/'+v.buildings,'tòa rơi đúng nhóm tầng so với OpenStreetMap'],[v.within_one_group+'/'+v.buildings,'tòa lệch không quá một nhóm'],[v.over_18_floors_found+'/'+v.over_18_floors,'tòa trên 18 tầng được nhận ra đúng']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ if(self===top)fetch('downloads/hcmc_core.gpkg',{method:'HEAD'}).then(r=>{$('dl').hidden=!r.ok}).catch(()=>{});
+ const names=['wards','parks','roads','water','tall_clusters','grid_100m','hotspots','landmarks'];
+ const[im,...gj]=await Promise.all([pic('data/height.png'),...names.map(n=>get(n+'.geojson'))]),D=Object.fromEntries(names.map((n,i)=>[n,gj[i]]));
+ // map
+ const map=L.map('map',{zoomSnap:.25,minZoom:13,maxZoom:18.5,maxBounds:B.pad(.35),scrollWheelZoom:false,zoomControl:false,zoomAnimation:!still,fadeAnimation:!still});
+ L.control.zoom({position:'topright',zoomInTitle:'Phóng to',zoomOutTitle:'Thu nhỏ'}).addTo(map);L.control.scale({imperial:false}).addTo(map);
+ map.attributionControl.setPrefix('Leaflet').addAttribution('Google Open Buildings 2.5D · © OpenStreetMap');
+ map.once('focus',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>{map.scrollWheelZoom.disable()}).on('focus click',()=>map.scrollWheelZoom.enable());
+ ['water','roads','parks','floors','grid','line','labels'].forEach((p,i)=>map.createPane(p).style.zIndex=300+i*20);map.getPane('labels').style.pointerEvents='none';
+ map.setView([10.7755,106.7],Math.min(16,map.getBoundsZoom(B,true)+.15)); // the core fills the map
+ const geo=(n,pane,style)=>L.geoJSON(D[n],{pane,interactive:false,style});
+ const rw={primary:14,secondary:11,tertiary:8},roads=geo('roads','roads',f=>({color:'#f8f6f1',weight:rw[f.properties.class]*2**(map.getZoom()-16.6),lineCap:'round'}));
+ map.on('zoomend',()=>roads.setStyle(f=>({weight:rw[f.properties.class]*2**(map.getZoom()-16.6)})));
+ // floors: the browser colours height.png itself
+ const W=im.naturalWidth,H=im.naturalHeight,c1=document.createElement('canvas');c1.width=W;c1.height=H;const g1=c1.getContext('2d',{willReadFrequently:true});g1.drawImage(im,0,0);
+ const px=g1.getImageData(0,0,W,H).data,hist=new Uint32Array(256);let built=0;for(let i=0;i<px.length;i+=4)if(px[i+1]>127){hist[px[i]]++;built++}
+ const cv=document.createElement('canvas'),K=2;cv.width=W*K;cv.height=H*K;const g=cv.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(im,0,0,W*K,H*K);const src=new Uint8ClampedArray(g.getImageData(0,0,W*K,H*K).data);
+ const out=g.createImageData(W*K,H*K),o32=new Uint32Array(out.data.buffer),abgr=c=>(255<<24|parseInt(c.slice(5,7),16)<<16|parseInt(c.slice(3,5),16)<<8|parseInt(c.slice(1,3),16))>>>0;
+ let fl=m.metres_per_floor;const on=[1,1,1,1,1],grp=h=>{let k=0;while(k<4&&h>=m.breaks_m[k]*fl/m.metres_per_floor)k++;return k};
+ $('key').innerHTML=m.labels.map((l,i)=>`<button id="k${i}" aria-pressed="true" title="Bật hoặc tắt nhóm này"><i style="background:${m.colours[i]}"></i>${esc(l.replace('>','Trên '))}<b id="p${i}"></b></button>`).join('');
+ const paint=()=>{const lut=new Uint32Array(256),sum=[0,0,0,0,0];for(let i=0;i<256;i++){const k=grp(i/2.5);lut[i]=on[k]?abgr(m.colours[k]):0;sum[k]+=hist[i]}
+  for(let i=0,j=0;i<o32.length;i++,j+=4)o32[i]=src[j+1]>127?lut[src[j]]:0;g.putImageData(out,0,0);sum.forEach((n,i)=>$('p'+i).textContent=vn(n/built*100)+'%')};paint();
+ m.labels.forEach((l,i)=>$('k'+i).onclick=()=>{on[i]^=1;$('k'+i).setAttribute('aria-pressed',!!on[i]);paint()});
+ let raf=0;$('fl').oninput=e=>{fl=+e.target.value;$('flv').textContent=vn(fl);cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)};
+ // labels
+ const tag=(n,cls,ll)=>L.marker(ll,{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<span class="tag ${cls}">${esc(n)}</span>`})});
+ const short={'Thảo Cầm Viên Sài Gòn':'Thảo Cầm Viên','Công viên Tao Đàn':'Tao Đàn','Công viên 23 tháng 9':'23/9','Công viên Lê Văn Tám':'Lê Văn Tám','Công viên 30/4':'30/4','Công viên Bến Bạch Đằng':'Bến Bạch Đằng'};
+ const pb={};D.parks.features.forEach(f=>{const n=f.properties.name;if(short[n])(pb[n]=pb[n]||L.latLngBounds([])).extend(L.geoJSON(f).getBounds())});
+ const labels=L.layerGroup([...Object.entries(pb).map(([n,b])=>tag(short[n],'park',n.includes('Bạch')?[10.7737,106.7078]:b.getCenter())),...[['Tân Định',10.7912,106.6892],['Xuân Hòa',10.782,106.6874],['Bến Thành',10.7695,106.6892],['Phường Sài Gòn',10.7821,106.7027],['Cầu Ông Lãnh',10.7626,106.6915]].map(w=>tag(w[0],'ward',[w[1],w[2]])),...D.landmarks.features.map(f=>tag(f.properties.name,'mark',[f.geometry.coordinates[1],f.geometry.coordinates[0]]))]);
+ geo('water','water',{color:'#bfd9e6',weight:1,fillColor:'#bfd9e6',fillOpacity:1}).addTo(map);
+ const layers=[['Số tầng nhà',L.svgOverlay(cv,B,{pane:'floors'}),1],['Công viên',geo('parks','parks',f=>({color:'#1d6e34',weight:f.properties.is_major?1.2:0,fillColor:f.properties.is_major?'#2f9e4f':'#9ccb9f',fillOpacity:1})),1],['Đường',roads,1],['Tên địa danh',labels,1],['Ranh giới phường',geo('wards','line',{color:'#2b2a28',weight:2,dashArray:'6 5',fill:false}),0],['Cụm từ 10 tầng',geo('tall_clusters','line',{color:'#06222e',weight:1.8,fill:false}),0],['Ô lưới 100 m',geo('grid_100m','grid',f=>({color:'#6e0017',weight:.4,fillColor:'#6e0017',fillOpacity:Math.min(.92,f.properties.tall_pct/40)})),0]];
+ $('layers').innerHTML=layers.map((l,i)=>`<label><input type="checkbox" id="lay${i}" ${l[2]?'checked':''}>${l[0]}</label>`).join('');
+ layers.forEach((l,i)=>{if(l[2])l[1].addTo(map);$('lay'+i).onchange=e=>e.target.checked?l[1].addTo(map):l[1].remove()});
+ // inspect
+ const sw=L.CRS.EPSG3857.project(B.getSouthWest()),ne=L.CRS.EPSG3857.project(B.getNorthEast());
+ const show=(ll,b,t)=>L.popup({maxWidth:260,autoPanPadding:[20,20]}).setLatLng(ll).setContent(`<b>${esc(b)}</b>${t.map(esc).join('<br>')}`).openOn(map);
+ map.on('click',e=>{const p=L.CRS.EPSG3857.project(e.latlng),X=Math.floor((p.x-sw.x)/(ne.x-sw.x)*W),Y=Math.floor((ne.y-p.y)/(ne.y-sw.y)*H);if(X<0||Y<0||X>=W||Y>=H)return;
+  const q=[e.latlng.lng,e.latlng.lat],hit=n=>D[n].features.find(f=>inside(q,f.geometry))?.properties,w=hit('wards'),t=w?['Phường '+w.name]:[],i=(Y*W+X)*4;
+  if(px[i+1]<128){const k=hit('parks'),r=hit('water');return show(e.latlng,k?.name||r?.name||(k?'Mảng xanh':r?'Mặt nước':'Không có nhà'),k?[vn(k.area_ha)+' ha',...t]:t)}
+  const h=px[i]/2.5,c=hit('tall_clusters');if(c)t.push('Cụm cao tầng '+c.footprint_m2.toLocaleString('vi')+' m²');
+  show(e.latlng,h>=90?'Từ khoảng '+Math.round(90/fl)+' tầng trở lên':'Khoảng '+Math.max(1,Math.round(h/fl))+' tầng',[h>=90?'dữ liệu dừng ở 100 m':'cao chừng '+Math.max(1,Math.round(h))+' m',...t])});
+ D.hotspots.features.forEach(f=>{const p=f.properties,ll=[f.geometry.coordinates[1],f.geometry.coordinates[0]];$('hot'+(p.rank-1)).onclick=()=>{map.setView(ll,16.75,{animate:!still});$('map').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});show(ll,p.name,[vn(p.tall_ground_pct)+'% mặt đất có nhà từ 10 tầng'])}});
+ $('msg').remove();
+};
+start().catch(e=>{$('msg').textContent='Không tải được dữ liệu ('+e.message+'). Hãy mở trang qua máy chủ web, không mở trực tiếp file.';console.error(e)});
+}</script>
+</body></html>

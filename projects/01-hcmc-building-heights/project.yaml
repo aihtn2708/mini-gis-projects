@@ -1,0 +1,20 @@
+title: How tall is central Ho Chi Minh City?
+slug: hcmc-building-heights          # web address: /hcmc-building-heights/
+summary: >-
+  Satellite-derived heights for 2023, turned into floors. The densest high-rise area is
+  Đồng Khởi – Nguyễn Huệ, and four fifths of all building area is still 4 floors or lower.
+area: Ho Chi Minh City, Vietnam
+date: 2026-12-26
+status: published                    # draft | published
+language: Vietnamese
+tags: [raster, building heights, urban form]
+colour: "#4a0010"
+thumbnail: thumbnail.webp
+thumbnail_alt: Map of central Ho Chi Minh City with the tallest buildings in dark red near the river
+sources:
+  - {name: Google Open Buildings 2.5D Temporal, licence: CC BY 4.0, url: "https://sites.research.google/gr/open-buildings/temporal"}
+  - {name: OpenStreetMap contributors, licence: ODbL 1.0, url: "https://www.openstreetmap.org/copyright"}
+downloads:                           # copied to the published site
+  - data/processed/hcmc_core.gpkg
+  - data/processed/height_m.tif
+  - data/processed/floor_class.tif

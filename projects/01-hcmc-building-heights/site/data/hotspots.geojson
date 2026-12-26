@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "hotspots",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "rank": 1, "name": "Đồng Khởi – Nguyễn Huệ", "tall_ground_pct": 23.9 }, "geometry": { "type": "Point", "coordinates": [ 106.704658, 10.77508 ] } },
+{ "type": "Feature", "properties": { "rank": 2, "name": "Bitexco – Hàm Nghi", "tall_ground_pct": 22.3 }, "geometry": { "type": "Point", "coordinates": [ 106.704701, 10.770948 ] } },
+{ "type": "Feature", "properties": { "rank": 3, "name": "Đồng Khởi – Lê Thánh Tôn", "tall_ground_pct": 21.3 }, "geometry": { "type": "Point", "coordinates": [ 106.702234, 10.777378 ] } },
+{ "type": "Feature", "properties": { "rank": 4, "name": "Lê Thánh Tôn – Thái Văn Lung", "tall_ground_pct": 19.3 }, "geometry": { "type": "Point", "coordinates": [ 106.704658, 10.77997 ] } },
+{ "type": "Feature", "properties": { "rank": 5, "name": "Ba Son", "tall_ground_pct": 18.1 }, "geometry": { "type": "Point", "coordinates": [ 106.710216, 10.785662 ] } }
+]
+}

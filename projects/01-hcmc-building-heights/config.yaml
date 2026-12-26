@@ -1,0 +1,45 @@
+# One place for every choice that shapes the result.
+project: hcmc-building-heights
+year: 2023
+
+grid:                       # Web Mercator grid, same as map zoom level 16
+  crs: EPSG:3857
+  origin: [11876021.084667835, 1208713.0602162965]   # west, north edge in metres
+  resolution: 2.388657133911758
+  width: 1280
+  height: 1600
+  centre_lat: 10.7765       # Web Mercator stretches distances: true size = size * cos(lat)
+
+heights:
+  source: captures          # "captures", or a GeoTIFF path such as data/raw/gee_heights_2023.tif
+  cap_m: 100                # the dataset stops here
+  median_filter_px: 5       # about 12 m on the ground
+
+floors:
+  metres_per_floor: 3.3
+  breaks_m: [8.25, 15, 30, 60]
+  labels: ["1–2", "3–4", "5–9", "10–18", ">18"]
+  colours: ["#FFF0A8", "#FDC741", "#F07F1B", "#DC2222", "#6E0017"]
+  tall_from_m: 30           # "10 floors or more" everywhere in this project
+
+analysis:
+  near_road_m: 50
+  hotspot_radius_m: 150
+  hotspot_spacing_m: 255
+  hotspot_count: 5
+  grid_cell_m: 100
+  min_cluster_m2: 100
+  place_names:              # hotspot peaks within 150 m of a point take its name
+    "Đồng Khởi – Nguyễn Huệ": [106.704648, 10.775112]
+    "Bitexco – Hàm Nghi": [106.704690, 10.770959]
+    "Đồng Khởi – Lê Thánh Tôn": [106.702201, 10.777388]
+    "Lê Thánh Tôn – Thái Văn Lung": [106.704626, 10.779960]
+    "Ba Son": [106.710205, 10.785693]
+
+major_parks:
+  - Thảo Cầm Viên Sài Gòn
+  - Công viên Tao Đàn
+  - Công viên 23 tháng 9
+  - Công viên Lê Văn Tám
+  - Công viên 30/4
+  - Công viên Bến Bạch Đằng

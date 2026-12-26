@@ -1,0 +1,13 @@
+{
+"type": "FeatureCollection",
+"name": "landmarks",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "name": "Ba Son" }, "geometry": { "type": "Point", "coordinates": [ 106.708746, 10.784892 ] } },
+{ "type": "Feature", "properties": { "name": "Bitexco" }, "geometry": { "type": "Point", "coordinates": [ 106.704283, 10.771655 ] } },
+{ "type": "Feature", "properties": { "name": "IFC One Saigon" }, "geometry": { "type": "Point", "coordinates": [ 106.705506, 10.770116 ] } },
+{ "type": "Feature", "properties": { "name": "Times Square" }, "geometry": { "type": "Point", "coordinates": [ 106.704776, 10.773952 ] } },
+{ "type": "Feature", "properties": { "name": "Saigon Centre" }, "geometry": { "type": "Point", "coordinates": [ 106.700978, 10.773657 ] } },
+{ "type": "Feature", "properties": { "name": "Vietcombank Tower" }, "geometry": { "type": "Point", "coordinates": [ 106.705527, 10.775702 ] } }
+]
+}

@@ -1,0 +1,121 @@
+{
+  "year": 2023,
+  "frame_km2": 11.28,
+  "built_ha": 604.4,
+  "tall_ha": 36.9,
+  "class_pct": [
+    46.5,
+    33.38,
+    14.02,
+    3.59,
+    2.52
+  ],
+  "near_road_pct": [
+    41.44,
+    35.12,
+    16.61,
+    4.19,
+    2.64
+  ],
+  "off_road_pct": [
+    53.29,
+    31.03,
+    10.54,
+    2.77,
+    2.37
+  ],
+  "saigon_ward_share_of_tall_pct": 53.1,
+  "tall_clusters": 374,
+  "hotspots": [
+    {
+      "rank": 1,
+      "name": "Đồng Khởi – Nguyễn Huệ",
+      "tall_ground_pct": 23.9
+    },
+    {
+      "rank": 2,
+      "name": "Bitexco – Hàm Nghi",
+      "tall_ground_pct": 22.3
+    },
+    {
+      "rank": 3,
+      "name": "Đồng Khởi – Lê Thánh Tôn",
+      "tall_ground_pct": 21.3
+    },
+    {
+      "rank": 4,
+      "name": "Lê Thánh Tôn – Thái Văn Lung",
+      "tall_ground_pct": 19.3
+    },
+    {
+      "rank": 5,
+      "name": "Ba Son",
+      "tall_ground_pct": 18.1
+    }
+  ],
+  "wards": [
+    {
+      "name": "Sài Gòn",
+      "pct_class_1": 32.62,
+      "pct_class_2": 28.3,
+      "pct_class_3": 23.94,
+      "pct_class_4": 7.81,
+      "pct_class_5": 7.33,
+      "built_ha": 129.5,
+      "tall_ha": 19.6,
+      "fully_in_frame": false
+    },
+    {
+      "name": "Xuân Hòa",
+      "pct_class_1": 51.02,
+      "pct_class_2": 31.12,
+      "pct_class_3": 13.05,
+      "pct_class_4": 3.14,
+      "pct_class_5": 1.67,
+      "built_ha": 122.2,
+      "tall_ha": 5.9,
+      "fully_in_frame": false
+    },
+    {
+      "name": "Cầu Ông Lãnh",
+      "pct_class_1": 52.15,
+      "pct_class_2": 33.56,
+      "pct_class_3": 10.42,
+      "pct_class_4": 2.83,
+      "pct_class_5": 1.05,
+      "built_ha": 72.8,
+      "tall_ha": 2.8,
+      "fully_in_frame": false
+    },
+    {
+      "name": "Bến Thành",
+      "pct_class_1": 41.11,
+      "pct_class_2": 39.4,
+      "pct_class_3": 16.1,
+      "pct_class_4": 2.58,
+      "pct_class_5": 0.81,
+      "built_ha": 96.6,
+      "tall_ha": 3.3,
+      "fully_in_frame": true
+    },
+    {
+      "name": "Tân Định",
+      "pct_class_1": 49.13,
+      "pct_class_2": 39.91,
+      "pct_class_3": 9.55,
+      "pct_class_4": 1.15,
+      "pct_class_5": 0.25,
+      "built_ha": 66.6,
+      "tall_ha": 0.9,
+      "fully_in_frame": false
+    }
+  ],
+  "major_parks_ha": {
+    "Thảo Cầm Viên Sài Gòn": 18.2,
+    "Công viên Tao Đàn": 9.4,
+    "Công viên 23 tháng 9": 8.9,
+    "Công viên Lê Văn Tám": 5.2,
+    "Công viên 30/4": 3.5,
+    "Công viên Bến Bạch Đằng": 2.5
+  }
+}

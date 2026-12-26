@@ -1,0 +1,9 @@
+{
+  "buildings": 69,
+  "same_group": 34,
+  "within_one_group": 60,
+  "over_18_floors": 18,
+  "over_18_floors_found": 15,
+  "spearman": 0.65,
+  "colour_decoding_mean_abs_error_m": 1.2
+}
