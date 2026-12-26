@@ -1,112 +1,84 @@
 # Architecture
 
-How this repo turns raw geodata into one website with many small maps. For the inside of a single project, see
-[the pipeline of project 01](../projects/01-hcmc-building-heights/docs/pipeline.md).
+Where the data comes from, what is retrieved from the internet, and which tech turns it into maps.
 
-## The big picture
+## Overview
 
 ```mermaid
 flowchart LR
-  subgraph P["projects/NN-name (one per question)"]
-    direction LR
-    RAW[(data/raw)] --> PIPE[pipeline] --> OUT[(data/processed)] --> SITE[site]
-    CARD[project.yaml]
+  subgraph NET[Internet]
+    G[Google Open Buildings<br>building heights]
+    O[OpenStreetMap<br>parks, roads, water, wards]
   end
-  SHARED[shared/web<br>Leaflet, fonts]
-  GAL[gallery/index.html]
-  BUILD{{scripts/build_site.py}}
-  DIST[dist<br>one static website]
-  HOST((Cloudflare Pages))
-
-  SITE --> BUILD
-  CARD --> BUILD
-  OUT -- downloads --> BUILD
-  SHARED --> BUILD
-  GAL --> BUILD
-  BUILD --> DIST --> HOST
+  subgraph REPO[This repo]
+    R[(data/raw)] --> P[Python pipeline] --> L[(data/processed)] --> W[Web map]
+  end
+  G -- Earth Engine --> R
+  O -- Overpass API --> R
+  L --> Q[QGIS]
 ```
 
-There are two separate stages:
+The internet is used only to collect raw data. After that, the pipeline and the maps work from files in the repo.
 
-1. **Analysis.** Each project runs its own pipeline and commits the finished layers and web files. This needs GIS libraries.
-2. **Publishing.** `build_site.py` checks and copies those finished files into `dist/`. It needs only PyYAML, so
-   publishing is fast and can't change any result.
+## What is retrieved from the internet
 
-## Parts and their jobs
+For [01 building heights](../projects/01-hcmc-building-heights), collected on 26 December 2026:
 
-| Part | Job | Must not |
-|---|---|---|
-| `projects/NN-name/` | Answer one question, from raw data to web map | Import code from another project |
-| `project.yaml` | Describe the project to the gallery | Hold analysis settings |
-| `config.yaml` | Hold every choice that shapes the result | Describe the project |
-| `shared/` | Hold what two or more projects use | Contain anything used only once |
-| `template/` | Be a small project that already runs | Contain real data |
-| `gallery/` | Be the home page, filled in by the build | List projects by hand |
-| `scripts/` | Start projects and build the site | Do analysis |
+| Data | Source | How | Saved as |
+|---|---|---|---|
+| Building heights, 2023 | Google Open Buildings 2.5D Temporal | Google's public Earth Engine demo app | `captures/*.jpg` |
+| Parks, roads, rivers, ward boundaries | OpenStreetMap | Overpass API | `osm/*.geojson` |
+| Floor counts of known buildings | OpenStreetMap | Overpass API | `reference/osm_building_levels.csv` |
 
-## Inside a project
+## How building heights come in
 
-Every pipeline has the same three-part shape, whatever the topic:
+```mermaid
+flowchart TB
+  S[Sentinel-2 satellite images] --> M[Google's AI model<br>estimates building heights]
+  M --> E[(Earth Engine dataset<br>2016 to 2023)]
+  E --> A[Public demo app<br>coloured map tiles]
+  A -- "below 30 m: colour converted to metres" --> C[Height captures]
+  A -- "30 m and up: 740 points read one by one" --> C
+  C --> R[(data/raw/captures)]
+  E -. "optional: gee/export_heights.js" .-> T[(Original GeoTIFF)]
+```
+
+- The demo app was used because it needs no Earth Engine account.
+- The app shows everything above 30 m in one colour, so taller buildings were read point by point and filled in between.
+- The dotted route gives the original values, but needs an Earth Engine account.
+
+## How map features come in
+
+```mermaid
+sequenceDiagram
+  participant U as Collector
+  participant O as Overpass API
+  participant R as data/raw/osm
+  U->>O: parks, roads, water and wards inside this frame
+  O-->>U: JSON with names and coordinates
+  U->>U: cut to the frame, simplify shapes
+  U->>R: save as GeoJSON
+```
+
+## From raw data to the map
 
 ```mermaid
 flowchart LR
-  A[(data/raw<br>never edited)] -- ingest --> B[(data/interim<br>one CRS, not in Git)]
-  B -- "process, analyze" --> C[(data/processed<br>GeoTIFF, GeoPackage, JSON)]
-  C -- export_web --> D[site/data<br>small files, lon/lat]
-  D --> E[site/index.html<br>in the browser]
-  CFG[config.yaml] -.-> B & C
+  R[(Raw data)] --> A[Read heights<br>in metres] --> B[Remove noise<br>group by floors] --> C[Measure wards,<br>clusters, 100 m grid] --> D[Compare with<br>OSM floor counts] --> E[Export for web]
 ```
 
-- Each step is one file with a `run()` function. It reads files and writes files, so steps can be run alone.
-- `python -m pipeline` runs all steps. `python -m pipeline process web` runs only those two.
-- Analysis uses a metric grid or CRS. Web files use longitude and latitude (EPSG:4326).
+Step-by-step details: [pipeline of project 01](../projects/01-hcmc-building-heights/docs/pipeline.md).
 
-## What a project must provide
+## Tech
 
-`build_site.py` stops with a list of problems if any of these is missing or wrong:
-
-| Item | Rule |
-|---|---|
-| `project.yaml` | `title`, `slug`, `summary`, `area`, `date`, `status`, `tags`, `colour`, `thumbnail`, `thumbnail_alt`, `sources` |
-| `slug` | Unique, lowercase letters, digits and hyphens. It becomes the web address |
-| `site/index.html` | Exists, and loads shared files from `../shared/` |
-| `thumbnail` | Exists before the project is published |
-| `downloads` | Every listed file exists |
-| File size | No file over 25 MB, the Cloudflare Pages limit |
-
-## Life of a project
-
-```mermaid
-stateDiagram-v2
-  [*] --> Draft: new_project.py
-  Draft --> Published: finished
-  Published --> Live: push to main
-  Live --> Published: change something
-```
-
-- **Draft:** edit the project, run its pipeline and preview with `build_site.py --serve`.
-- **Published:** the thumbnail is added and `status` is set to `published`.
-
-Drafts appear only in the local preview, never in `dist/` for publishing or in the README table.
-
-## Automatic checks
-
-`.github/workflows/checks.yml` runs on every pull request and every push to `main`:
-
-```mermaid
-flowchart LR
-  PUSH[push or pull request] --> R[repo job] & Q[projects job]
-  R --> R1[build works, no broken local links] --> R2[template creates a project that runs] --> R3[README table is current]
-  Q --> Q1[rebuild each project from raw data] --> Q2[run its own tests]
-```
-
-## Design choices
-
-| Choice | Why | Change it when |
+| Stage | Tech | Used for |
 |---|---|---|
-| Files, no database | Easy to clone, review and host for free | Many people edit the data, or it changes daily |
-| Static site | No server to run or pay for | Users need to save or upload something |
-| Results are committed | The site can be published without GIS libraries | Files grow past about 50 MB |
-| GeoPackage for final vectors | One file, many layers, opens in QGIS | You need cloud queries, then use GeoParquet |
-| GeoJSON in the browser | Readable, works with Leaflet directly | A layer passes 5–10 MB, then use PMTiles |
-| One `requirements.txt` per project | Projects don't break each other | Never, unless every project shares one stack |
+| Collect | Google Earth Engine | Source of building heights |
+| Collect | Overpass API | Queries on OpenStreetMap |
+| Process | Python, NumPy, SciPy | Cleaning and calculations on pixels |
+| Process | Rasterio | Reading and writing GeoTIFF |
+| Process | GeoPandas, Shapely | Parks, wards, clusters and other shapes |
+| Store | GeoTIFF, GeoPackage | Final layers, ready for QGIS |
+| Show | Leaflet, GeoJSON, HTML canvas | Interactive web map |
+| Show | Matplotlib | Printable map |
+| Check | pytest, GitHub Actions | Rebuild and test on every push |
