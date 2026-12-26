@@ -19,6 +19,7 @@ template/     working example to copy for a new project
 shared/       code and assets used by two or more projects
 gallery/      home page of the site
 scripts/      build_site.py and new_project.py
+docs/         architecture of the repo
 tests/        checks on the repo itself
 dist/         the finished site, built on demand and not in Git
 ```
@@ -35,6 +36,8 @@ pipeline/         one file per step, run with python -m pipeline
 site/             the web map
 docs/  tests/
 ```
+
+How it all fits together, with diagrams: [docs/architecture.md](docs/architecture.md).
 
 ## Preview the site
 
@@ -69,6 +72,11 @@ Connect this repo to [Cloudflare Pages](https://dash.cloudflare.com) with these 
 | Output directory | `dist` |
 
 Every push to `main` then updates the site.
+
+## Contributors
+
+- [@aihtn2708](https://github.com/aihtn2708): owner, project ideas and direction
+- Built with [Claude](https://claude.ai)
 
 ## Data licences
 

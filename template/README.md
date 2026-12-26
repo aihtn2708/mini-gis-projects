@@ -20,6 +20,8 @@ To see the web map, run `python scripts/build_site.py --serve` from the repo roo
 2. `process`: cleaning and calculations.
 3. `web`: what is exported to the map.
 
+Diagram and details: [docs/pipeline.md](docs/pipeline.md).
+
 ## Limits
 
 What the data can't tell you.

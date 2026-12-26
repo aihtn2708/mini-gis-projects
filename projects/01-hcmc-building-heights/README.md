@@ -41,7 +41,7 @@ gee/                 Earth Engine export of the original heights
 qgis/                layer styles
 site/                the web map, uses Leaflet and fonts from shared/web
 outputs/             printable map
-docs/                methodology and data dictionary
+docs/                pipeline, methodology and data dictionary
 tests/               checks on the outputs
 ```
 
@@ -49,16 +49,11 @@ tests/               checks on the outputs
 
 ```mermaid
 flowchart LR
-  A[Height captures<br>or Earth Engine export] --> I[ingest]
-  I --> P[process<br>clean, group by floors]
-  O[OpenStreetMap layers] --> P
-  P --> N[analyze<br>wards, clusters, grid, hotspots]
-  O --> N
-  N --> V[validate<br>against OSM floor counts]
-  N --> W[web<br>small files for site/]
-  V --> W
-  N --> M[poster]
+  A[Heights] --> I[ingest] --> P[process] --> N[analyze] --> V[validate] --> W[web] --> M[poster]
+  O[OpenStreetMap] --> P & N
 ```
+
+Each step, its inputs and outputs, and how the web map works: [docs/pipeline.md](docs/pipeline.md).
 
 ## Use the original Earth Engine data
 
