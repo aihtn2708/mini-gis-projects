@@ -9,6 +9,8 @@
 | | | `source_url`, `checked_on` | Page it came from, day it was read |
 | `raw/reference/overrides.csv` | table | `name_contains`, `status` | Replaces the OSM status of matching stations and lines |
 | `raw/reference/extra_stations.csv` | table | `name`, `lat`, `lon`, `status` | Stations missing from OSM |
+| `raw/reference/schematic_layout.csv` | table | `section`, `path`, `label_at` | Positions in the status diagram, not coordinates |
+| `raw/reference/schematic_places.csv` | table | `name`, `x`, `y` | Place names in the status diagram |
 | `raw/osm/features.geojson` | mixed | OSM tags | As downloaded |
 | `raw/osm/streets.gpkg`, `streets` | line | `u`, `v` | Walkable street segments and their end nodes |
 | `processed/hcmc_metro.gpkg`, `stations` | point | `station_id`, `name`, `status`, `lines`, `walk_km2`, `share_of_circle`, `note` | One per station |

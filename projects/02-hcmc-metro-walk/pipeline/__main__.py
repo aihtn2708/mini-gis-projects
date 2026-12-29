@@ -3,9 +3,9 @@ python -m pipeline collect       download fresh OpenStreetMap data into data/raw
 python -m pipeline process web   run only the named steps"""
 import importlib
 import sys
-from . import export_web, ingest, process
+from . import export_web, ingest, poster, process
 
-STEPS = {"ingest": ingest, "process": process, "web": export_web}
+STEPS = {"ingest": ingest, "process": process, "web": export_web, "poster": poster}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(STEPS)

@@ -3,7 +3,7 @@ import json
 import geopandas as gpd
 import pytest
 from shapely.geometry import LineString, Point
-from pipeline import common, export_web, ingest, process
+from pipeline import common, export_web, ingest, poster, process
 from pipeline.common import CFG, frame
 from pipeline.walk import Streets, walk_area
 
@@ -44,7 +44,7 @@ def test_pipeline_on_made_up_data(tmp_path, monkeypatch):
     for name in ("line_status", "overrides", "extra_stations"):
         (raw / "reference" / f"{name}.csv").write_bytes((common.RAW / "reference" / f"{name}.csv").read_bytes())
     for name, folder in (("RAW", raw), ("INTERIM", tmp_path / "interim"), ("PROCESSED", tmp_path / "processed"),
-                         ("SITE", tmp_path / "site")):
+                         ("SITE", tmp_path / "site"), ("OUTPUTS", tmp_path / "outputs")):
         monkeypatch.setattr(common, name, folder)
 
     shapes = [Point(X0, Y0), Point(X0 + 800, Y0), Point(X0 + 10, Y0), LineString([(X0, Y0), (X0 + 800, Y0)])]
@@ -58,10 +58,11 @@ def test_pipeline_on_made_up_data(tmp_path, monkeypatch):
     frame([{"u": hash(u), "v": hash(v), "geometry": g} for u, v, g in grid()], ["u", "v", "geometry"]).to_file(
         raw / "osm" / "streets.gpkg", layer="streets", driver="GPKG")
 
-    for step in (ingest, process, export_web):
+    for step in (ingest, process, export_web, poster):
         step.run()
     stations = gpd.read_file(tmp_path / "processed" / "hcmc_metro.gpkg", layer="stations")
     assert list(stations.status) == ["operating", "construction"]       # the two "Test A" points merged
     assert (stations.walk_km2 > 1.9).all()
     meta = json.loads((tmp_path / "site" / "data" / "meta.json").read_text(encoding="utf8"))
     assert meta["has_osm"] and meta["layers"] == ["walk_areas", "lines", "stations"]
+    assert (tmp_path / "outputs" / "hcmc_metro_walk.png").stat().st_size > 0

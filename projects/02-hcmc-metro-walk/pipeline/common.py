@@ -8,6 +8,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 RAW, INTERIM, PROCESSED = (ROOT / "data" / d for d in ("raw", "interim", "processed"))
 SITE = ROOT / "site"
+OUTPUTS = ROOT / "outputs"
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf8"))
 CRS = CFG["crs"]
 STATUSES = ("operating", "construction", "planned")
