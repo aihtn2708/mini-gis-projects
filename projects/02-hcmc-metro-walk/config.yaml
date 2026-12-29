@@ -13,3 +13,5 @@ colours:
   operating: "#1D9E75"
   construction: "#D85A30"
   planned: "#7F77DD"
+# server used by `collect`; a mirror is https://overpass.private.coffee/api
+overpass_url: https://overpass-api.de/api

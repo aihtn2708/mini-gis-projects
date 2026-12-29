@@ -13,6 +13,7 @@ from .osm import RAIL, TAGS, parse
 
 
 def run():
+    ox.settings.overpass_url = CFG["overpass_url"]
     ox.settings.use_cache = True
     ox.settings.cache_folder = str(common.INTERIM / "osm_cache")
     ox.settings.requests_timeout = 300

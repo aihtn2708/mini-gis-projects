@@ -1,7 +1,13 @@
 # Who can walk to a metro station in Ho Chi Minh City?
 
-**Answer:** not known yet. The pipeline, web map and line status table are ready, but the station and street data
-has not been collected, so no walking area has been computed.
+**Answer:** not known yet. The 14 Line 1 station positions are collected, but the streets are not, so no walking
+area has been computed.
+
+<img src="outputs/line1_stations.png" width="640" alt="The 14 stations of Metro Line 1 from Ben Thanh to Suoi Tien, each with a dashed 1 km straight-line circle">
+
+The circles are straight-line distance, so they show the most that 1 km on foot could reach, not the walking area.
+The stations come from a [hand-copied OpenStreetMap snapshot](data/raw/snapshot/README.md). Line 2 stations are
+not in it. `collect` removes this picture and replaces the snapshot with full data; update this section then.
 
 <img src="outputs/hcmc_metro_walk.png" width="640" alt="Schematic of Ho Chi Minh City metro lines: Line 1 open, two sections of Line 2 and the Can Gio line under construction, other lines planned">
 

@@ -21,7 +21,11 @@ flowchart LR
 | 3 | `export_web.py` | GeoPackage, status table | Small files in longitude and latitude | `site/data/` |
 | 4 | `poster.py` | GeoPackage, or status table and diagram layout | Map of walking areas, or a status diagram | `outputs/` |
 
-Without `data/raw/osm`, ingest and process skip the maps, the web page shows the status table only and the picture is a status diagram. That keeps
-the repo's checks passing before any data is collected.
+Without `data/raw/osm`, the pipeline uses `data/raw/snapshot/stations.csv` (`snapshot.py`): station points and
+straight-line circles, no walking areas, and `outputs/line1_stations.png`. The second picture stays a status
+diagram. Without the snapshot too, the web page shows the status table only.
+
+`collect` asks the server in `overpass_url` (`config.yaml`). If it does not answer, try the mirror named there.
+The mirror has not been tested with `collect` itself.
 
 `osm.py` reads OpenStreetMap tags and `walk.py` does the walking calculation.

@@ -1,6 +1,7 @@
 """Run after `python -m pipeline`."""
 import json
 import geopandas as gpd
+from pipeline import snapshot
 from pipeline.common import CFG, OUTPUTS, PROCESSED, SITE, STATUSES, has_osm, reference
 
 
@@ -29,3 +30,16 @@ def test_walking_areas():
     areas = gpd.read_file(PROCESSED / "hcmc_metro.gpkg", layer="walk_areas")
     assert len(areas) and areas.crs == CFG["crs"] and areas.is_valid.all()
     assert areas.area.max() <= 3.2e6 * 4          # several entrances can widen the circle, never this much
+
+
+def test_snapshot_stations():
+    if not snapshot.available():
+        return
+    s = snapshot.stations()
+    line1 = s[s.line == 1].sort_values("order")
+    assert len(line1) == 14 and (line1.status == "operating").all()
+    gaps = line1.geometry.distance(line1.geometry.shift()).dropna()
+    assert gaps.between(400, 3000).all() and 17_000 < gaps.sum() < 19_700     # Line 1 is 19.7 km of track
+    assert not s.osm_id.duplicated().any() and set(s.status) <= set(STATUSES)
+    assert "walk_areas" not in json.loads((SITE / "data/meta.json").read_text(encoding="utf8"))["layers"]
+    assert (OUTPUTS / "line1_stations.png").stat().st_size > 0
