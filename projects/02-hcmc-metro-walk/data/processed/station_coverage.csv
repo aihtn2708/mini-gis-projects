@@ -1,0 +1,16 @@
+﻿station_id,name,name_en,status,line,lat,lon,walk_km2,note
+1,Bến Thành,Ben Thanh Station,operating,1,10.770931,106.697822,,walking area not computed: no street data
+2,Nhà Hát Thành Phố,Opera House Station,operating,1,10.775303,106.702068,,walking area not computed: no street data
+3,Ba Son,Ba Son Station,operating,1,10.781791,106.70834,,walking area not computed: no street data
+4,Công viên Văn Thánh,Van Thanh Park,operating,1,10.796055,106.715506,,walking area not computed: no street data
+5,Tân Cảng,Tan Cang,operating,1,10.798588,106.723239,,walking area not computed: no street data
+6,Thảo Điền,Thao Dien,operating,1,10.800487,106.733651,,walking area not computed: no street data
+7,An Phú,An Phu,operating,1,10.802134,106.74225,,walking area not computed: no street data
+8,Rạch Chiếc,Rach Chiec,operating,1,10.808554,106.755277,,walking area not computed: no street data
+9,Phước Long,Phuoc Long,operating,1,10.821435,106.758185,,walking area not computed: no street data
+10,Bình Thái,Binh Thai,operating,1,10.832652,106.763894,,walking area not computed: no street data
+11,Thủ Đức,Thu Duc,operating,1,10.846406,106.771652,,walking area not computed: no street data
+12,Khu Công Nghệ Cao,High Tech Park,operating,1,10.858989,106.788836,,walking area not computed: no street data
+13,Đại học Quốc gia,National University,operating,1,10.866298,106.801201,,walking area not computed: no street data
+14,Bến xe Suối Tiên,Suoi Tien Terminal,operating,1,10.879545,106.814093,,walking area not computed: no street data
+15,Ga S10,,planned,,10.954741,106.73136,,"OSM tags it as a working station, but no line there is open"

@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from . import common
+from . import common, snapshot
 from .common import CFG, STATUSES
 
 LABELS = {"operating": "Open", "construction": "Under construction", "planned": "Planned"}
@@ -72,6 +72,11 @@ def status_diagram(ax):
 
 
 def run():
+    common.OUTPUTS.mkdir(parents=True, exist_ok=True)
+    stations_png = common.OUTPUTS / "line1_stations.png"
+    stations_png.unlink(missing_ok=True)
+    if snapshot.available():
+        snapshot.picture(stations_png)
     fig, ax = plt.subplots(figsize=(10, 10))
     title, note = (walking_map if common.has_osm() else status_diagram)(ax)
     ax.axis("off")

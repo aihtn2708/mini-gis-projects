@@ -2,7 +2,7 @@
 import geopandas as gpd
 import pandas as pd
 import shapely
-from . import common
+from . import common, snapshot
 from .common import CFG, frame
 from .walk import Streets, walk_area
 
@@ -15,7 +15,7 @@ def run():
     gpkg.unlink(missing_ok=True)
     table_csv.unlink(missing_ok=True)
     if not common.has_osm():
-        return "skipped: no OSM data"
+        return snapshot.process(gpkg, table_csv) if snapshot.available() else "skipped: no OSM data"
     source = common.INTERIM / "metro.gpkg"
     stations, lines, entrances = (gpd.read_file(source, layer=n) for n in ("stations", "lines", "entrances"))
     edges = gpd.read_file(common.osm_files()[1], layer="streets")

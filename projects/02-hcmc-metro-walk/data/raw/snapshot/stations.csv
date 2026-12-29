@@ -1,0 +1,34 @@
+osm_type,osm_id,lat,lon,name,name_en,osm_railway,line,order,status,used,note
+way,1162981728,10.7709314,106.6978217,Bến Thành,Ben Thanh Station,station,1,1,operating,yes,
+way,1162989826,10.7753030,106.7020679,Nhà Hát Thành Phố,Opera House Station,station,1,2,operating,yes,
+way,1163010587,10.7817906,106.7083401,Ba Son,Ba Son Station,station,1,3,operating,yes,
+node,11586280298,10.7960548,106.7155056,Công viên Văn Thánh,Van Thanh Park,station,1,4,operating,yes,
+node,11586280299,10.7985879,106.7232392,Tân Cảng,Tan Cang,station,1,5,operating,yes,
+node,11586280300,10.8004871,106.7336512,Thảo Điền,Thao Dien,station,1,6,operating,yes,
+node,11586280301,10.8021337,106.7422498,An Phú,An Phu,station,1,7,operating,yes,
+node,11586280302,10.8085535,106.7552770,Rạch Chiếc,Rach Chiec,station,1,8,operating,yes,
+node,11586280303,10.8214350,106.7581850,Phước Long,Phuoc Long,station,1,9,operating,yes,
+node,11586280304,10.8326520,106.7638944,Bình Thái,Binh Thai,station,1,10,operating,yes,
+node,11586280327,10.8464061,106.7716521,Thủ Đức,Thu Duc,station,1,11,operating,yes,
+node,11586280305,10.8589894,106.7888364,Khu Công Nghệ Cao,High Tech Park,station,1,12,operating,yes,
+node,11586280306,10.8662985,106.8012008,Đại học Quốc gia,National University,station,1,13,operating,yes,
+node,11586280307,10.8795447,106.8140929,Bến xe Suối Tiên,Suoi Tien Terminal,station,1,14,operating,yes,
+node,13607028365,10.9547411,106.7313605,Ga S10,,station,,,planned,yes,"OSM tags it as a working station, but no line there is open"
+node,14160167412,10.9548152,106.7314493,Ga S10,,station,,,planned,yes,"OSM tags it as a working station, but no line there is open"
+node,10965671552,10.7793590,106.8307744,Ga Thiếc Dừa,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13316616965,10.7952001,106.7640691,Ga Bình Trưng,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13316655709,10.7188978,106.8625264,Ga Tuy Hạ,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13316655712,10.7220004,106.8760083,Ga Nhơn Trạch,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13316655720,10.7384242,106.9495449,Ga S16,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13316655723,10.7408365,106.9624006,Ga S17,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13316655727,10.7411433,106.9758059,Ga S19,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960018,10.7958833,106.7803698,Ga Đỗ Xuân Hợp,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960019,10.7956286,106.7918161,Ga Bà Hiện,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960021,10.7929636,106.8078166,Ga Ông Nhiêu,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960025,10.7913902,106.8168350,Ga Long Trường,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960027,10.7540639,106.8484187,Ga Long Tân,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960029,10.7376214,106.8509900,Ga Phú Thạnh,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960035,10.7313800,106.9166866,Ga Phước Thiền,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960036,10.7273762,106.8992398,Ga Phú Hội,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13606960037,10.7348456,106.9317271,Ga Hiệp Phước,,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line
+node,13811202171,10.7713688,107.0416907,Sân bay quốc tế Long Thành,Long Thanh International Airport,proposed,,,planned,no,no metro tag in OSM; may belong to the Thu Thiem to Long Thanh line

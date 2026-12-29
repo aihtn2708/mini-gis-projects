@@ -7,5 +7,9 @@
   "planned": "#7F77DD"
  },
  "collected_on": null,
- "layers": []
+ "snapshot": true,
+ "layers": [
+  "stations",
+  "circles"
+ ]
 }

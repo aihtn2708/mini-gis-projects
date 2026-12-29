@@ -11,6 +11,8 @@
 | `raw/reference/extra_stations.csv` | table | `name`, `lat`, `lon`, `status` | Stations missing from OSM |
 | `raw/reference/schematic_layout.csv` | table | `section`, `path`, `label_at` | Positions in the status diagram, not coordinates |
 | `raw/reference/schematic_places.csv` | table | `name`, `x`, `y` | Place names in the status diagram |
+| `raw/snapshot/stations.csv` | table | `osm_type`, `osm_id`, `lat`, `lon`, `name`, `name_en`, `osm_railway` | As read from OpenStreetMap |
+| | | `line`, `order`, `status`, `used`, `note` | Added by this project |
 | `raw/osm/features.geojson` | mixed | OSM tags | As downloaded |
 | `raw/osm/streets.gpkg`, `streets` | line | `u`, `v` | Walkable street segments and their end nodes |
 | `processed/hcmc_metro.gpkg`, `stations` | point | `station_id`, `name`, `status`, `lines`, `walk_km2`, `share_of_circle`, `note` | One per station |
@@ -19,5 +21,8 @@
 | `walk_streets` | line | same | Reachable street pieces |
 | `circles_1km` | polygon | same | Straight-line circle, for comparison |
 | `processed/station_coverage.csv` | table | above plus `lat`, `lon`, `entrances_used` | Per-station summary |
+
+In snapshot mode `hcmc_metro.gpkg` has only `stations` (with `line`, `order`, `osm_type`, `osm_id`, `note`) and
+`circles_1km`, and `station_coverage.csv` has no walking figures.
 
 Layers from OpenStreetMap stay under ODbL.

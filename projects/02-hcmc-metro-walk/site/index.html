@@ -33,11 +33,14 @@ Promise.all([get('meta.json'),get('line_status.json')]).then(async([meta,rows])=
   state.append(dot,r.status);const when=el('td'),a=el('a',r.date_note);a.href=r.source_url;when.append(r.milestone+': ',a);
   tr.append(el('td',r.line),el('td',r.section+(r.length_km?' ('+r.length_km+' km)':'')),state,when);document.getElementById('status').append(tr)}
  document.getElementById('lead').textContent='Metro lines open, under construction and planned, and the area within '+meta.distance_m+' m on foot of each station, measured along streets.';
- if(!meta.has_osm){say('Stations and walking areas have not been collected yet. The map shows the OpenStreetMap background only.');return}
+ if(!meta.has_osm&&!meta.snapshot){say('Stations and walking areas have not been collected yet. The map shows the OpenStreetMap background only.');return}
+ if(meta.snapshot){document.getElementById('lead').textContent='Metro lines open, under construction and planned, with station positions from OpenStreetMap.';
+  say('Walking areas are not computed yet: street data is missing. Dashed circles are '+meta.distance_m+' m in a straight line, so the real walking area is smaller. Line 2 stations are not in this data.')}
  const data={};await Promise.all(meta.layers.map(async n=>data[n]=await get(n+'.geojson')));
  const control=L.control.layers(null,null,{collapsed:false}).addTo(map),all=L.featureGroup();
  for(const [status,colour] of Object.entries(meta.colours)){
   const group=L.layerGroup(),only={filter:f=>f.properties.status===status};
+  if(data.circles)L.geoJSON(data.circles,{...only,style:{color:colour,weight:1.5,dashArray:'6 5',fill:false},interactive:false}).addTo(group);
   if(data.walk_areas)L.geoJSON(data.walk_areas,{...only,style:{color:colour,weight:1,fillOpacity:.3},interactive:false}).addTo(group);
   if(data.lines)L.geoJSON(data.lines,{...only,style:{color:colour,weight:4}}).addTo(group);
   L.geoJSON(data.stations,{...only,pointToLayer:(f,p)=>L.circleMarker(p,{radius:5,color:'#222',weight:1,fillColor:colour,fillOpacity:1}),
