@@ -1,0 +1,8 @@
+geopandas
+shapely
+networkx
+pyogrio
+pandas
+osmnx      # only for `python -m pipeline collect`
+pyyaml
+pytest

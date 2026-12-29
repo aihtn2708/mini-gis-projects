@@ -1,0 +1,102 @@
+[
+ {
+  "line": "1",
+  "section": "Ben Thanh - Suoi Tien",
+  "length_km": 19.7,
+  "status": "operating",
+  "milestone": "opened",
+  "date_note": "2024-12-22",
+  "source_url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Metro_Line_1",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "2",
+  "section": "Ben Thanh - Tham Luong",
+  "length_km": null,
+  "status": "construction",
+  "milestone": "works started",
+  "date_note": "2026-01-15",
+  "source_url": "https://dtinews.dantri.com.vn/vietnam-today/hcm-city-delays-metro-project-starts-until-2027-20261226084443400.htm",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "2",
+  "section": "Ben Thanh - Thu Thiem",
+  "length_km": null,
+  "status": "construction",
+  "milestone": "works started",
+  "date_note": "2026-04-29",
+  "source_url": "https://dtinews.dantri.com.vn/vietnam-today/hcm-city-delays-metro-project-starts-until-2027-20261226084443400.htm",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "Can Gio",
+  "section": "Ben Thanh - Can Gio",
+  "length_km": null,
+  "status": "construction",
+  "milestone": "under construction",
+  "date_note": "opening targeted 2028 (Savills)",
+  "source_url": "https://www.savills.com.vn/blog/article/239147/vietnam-eng/hcmc-metro-update-impact-on-property-market.aspx",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "1",
+  "section": "Binh Duong New City - Suoi Tien",
+  "length_km": 32.8,
+  "status": "planned",
+  "milestone": "groundbreaking planned",
+  "date_note": "2027-01-04",
+  "source_url": "https://cafef.vn/chua-day-10-ngay-nua-thanh-pho-giau-nhat-viet-nam-khoi-cong-3-tuyen-metro-dai-gan-91-km-tong-von-hon-254000-ty-dong-188261228103530002.chn",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "2",
+  "section": "Thu Dau Mot - Tao Dan",
+  "length_km": 35.0,
+  "status": "planned",
+  "milestone": "groundbreaking planned",
+  "date_note": "2027-01-04",
+  "source_url": "https://cafef.vn/chua-day-10-ngay-nua-thanh-pho-giau-nhat-viet-nam-khoi-cong-3-tuyen-metro-dai-gan-91-km-tong-von-hon-254000-ty-dong-188261228103530002.chn",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "6",
+  "section": "Tan Son Nhat - Phu Huu",
+  "length_km": 23.0,
+  "status": "planned",
+  "milestone": "groundbreaking planned",
+  "date_note": "reports differ: 2027-01-04 or by Q2 2027",
+  "source_url": "https://cafef.vn/chua-day-10-ngay-nua-thanh-pho-giau-nhat-viet-nam-khoi-cong-3-tuyen-metro-dai-gan-91-km-tong-von-hon-254000-ty-dong-188261228103530002.chn",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "Airport link",
+  "section": "Thu Thiem - Long Thanh",
+  "length_km": null,
+  "status": "planned",
+  "milestone": "start expected",
+  "date_note": "Q1 2027",
+  "source_url": "https://dtinews.dantri.com.vn/vietnam-today/hcm-city-delays-metro-project-starts-until-2027-20261226084443400.htm",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "4",
+  "section": "Dong Thanh - Hiep Phuoc",
+  "length_km": 47.3,
+  "status": "planned",
+  "milestone": "start expected",
+  "date_note": "Q2 2027 (length from Savills)",
+  "source_url": "https://dtinews.dantri.com.vn/vietnam-today/hcm-city-delays-metro-project-starts-until-2027-20261226084443400.htm",
+  "checked_on": "2026-12-29"
+ },
+ {
+  "line": "2",
+  "section": "Tham Luong - An Ha - Northwest urban area",
+  "length_km": null,
+  "status": "planned",
+  "milestone": "submission for approval",
+  "date_note": "Q1 2027",
+  "source_url": "https://dtinews.dantri.com.vn/vietnam-today/hcm-city-delays-metro-project-starts-until-2027-20261226084443400.htm",
+  "checked_on": "2026-12-29"
+ }
+]

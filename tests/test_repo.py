@@ -39,7 +39,7 @@ def test_new_project_runs_and_stays_a_draft(repo):
 
 
 def test_bad_project_is_reported(repo):
-    f = next((repo / "projects").glob("*/project.yaml"))
+    f = next(f for f in (repo / "projects").glob("*/project.yaml") if "status: published" in f.read_text(encoding="utf8"))
     f.write_text(f.read_text(encoding="utf8").replace("status: published", "status: done"), encoding="utf8")
     with pytest.raises(SystemExit, match="status must be"):
         build_site.build(repo)

@@ -1,0 +1,11 @@
+{
+ "has_osm": false,
+ "distance_m": 1000,
+ "colours": {
+  "operating": "#1D9E75",
+  "construction": "#D85A30",
+  "planned": "#7F77DD"
+ },
+ "collected_on": null,
+ "layers": []
+}
