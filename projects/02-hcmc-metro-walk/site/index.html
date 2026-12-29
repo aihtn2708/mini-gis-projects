@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Who can walk to a metro station in Ho Chi Minh City?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/leaflet.css">
+<style>
+body{margin:0;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;background:#0f4c3a;color:#fff}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);height:100vh}
+#map{background:#e8e5de;font:inherit;color:#222}#text{padding:24px max(2vw,16px);overflow:auto}
+h1{font-size:clamp(24px,2.6vw,34px);line-height:1.15;margin:0 0 12px}a{color:#ffd98a}#map a{color:#0f4c3a}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;padding:5px 8px 5px 0;border-bottom:1px solid #ffffff33}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#note{background:#fff3cd;color:#3b2f00;padding:8px 12px;border-radius:6px}
+@media(max-width:800px){main{display:block;height:auto}#map{height:65vh}}
+</style></head><body><main>
+<div id="map" role="application" aria-label="Map of metro lines and walking areas"></div>
+<div id="text"><h1>Who can walk to a metro station in Ho Chi Minh City?</h1>
+<p id="lead"></p><p id="note" hidden></p>
+<table><thead><tr><th>Line</th><th>Section</th><th>Status</th><th>When</th></tr></thead><tbody id="status"></tbody></table>
+<p>Status as reported on 29 December 2026. Dates for future works often change.</p>
+<p><a href="../">More GIS projects</a></p></div></main>
+<script src="../shared/leaflet.js"></script>
+<script>{
+const get=f=>fetch('data/'+f).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+const map=L.map('map').setView([10.8,106.71],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
+ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+const say=t=>{const n=document.getElementById('note');n.textContent=t;n.hidden=false};
+Promise.all([get('meta.json'),get('line_status.json')]).then(async([meta,rows])=>{
+ for(const r of rows){const tr=el('tr'),state=el('td'),dot=el('span');dot.className='dot';dot.style.background=meta.colours[r.status];
+  state.append(dot,r.status);const when=el('td'),a=el('a',r.date_note);a.href=r.source_url;when.append(r.milestone+': ',a);
+  tr.append(el('td',r.line),el('td',r.section+(r.length_km?' ('+r.length_km+' km)':'')),state,when);document.getElementById('status').append(tr)}
+ document.getElementById('lead').textContent='Metro lines open, under construction and planned, and the area within '+meta.distance_m+' m on foot of each station, measured along streets.';
+ if(!meta.has_osm){say('Stations and walking areas have not been collected yet. The map shows the OpenStreetMap background only.');return}
+ const data={};await Promise.all(meta.layers.map(async n=>data[n]=await get(n+'.geojson')));
+ const control=L.control.layers(null,null,{collapsed:false}).addTo(map),all=L.featureGroup();
+ for(const [status,colour] of Object.entries(meta.colours)){
+  const group=L.layerGroup(),only={filter:f=>f.properties.status===status};
+  if(data.walk_areas)L.geoJSON(data.walk_areas,{...only,style:{color:colour,weight:1,fillOpacity:.3},interactive:false}).addTo(group);
+  if(data.lines)L.geoJSON(data.lines,{...only,style:{color:colour,weight:4}}).addTo(group);
+  L.geoJSON(data.stations,{...only,pointToLayer:(f,p)=>L.circleMarker(p,{radius:5,color:'#222',weight:1,fillColor:colour,fillOpacity:1}),
+   onEachFeature:(f,l)=>{const p=f.properties,box=el('div');box.append(el('b',p.name),el('div',p.status),
+    el('div',p.walk_km2!=null?p.walk_km2+' km² walkable, '+Math.round(p.share_of_circle*100)+'% of the circle':p.note));
+    l.bindPopup(box);all.addLayer(L.marker(l.getLatLng()))}}).addTo(group);
+  if(group.getLayers().some(g=>g.getLayers().length)){group.addTo(map);control.addOverlay(group,status)}}
+ if(all.getLayers().length)map.fitBounds(all.getBounds().pad(.1));
+}).catch(e=>say('Could not load the data: '+e.message));
+}</script></body></html>

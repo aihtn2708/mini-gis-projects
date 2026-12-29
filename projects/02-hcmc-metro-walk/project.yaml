@@ -1,0 +1,16 @@
+title: 'Who can walk to a metro station in Ho Chi Minh City?'
+slug: hcmc-metro-walk                # web address: /hcmc-metro-walk/
+summary: >-
+  Metro lines open, being built and planned, and the area within 1 km on foot of each station,
+  measured along OpenStreetMap streets. Walking areas are not yet computed.
+area: Ho Chi Minh City, Vietnam
+date: 2026-12-29
+status: draft                        # publish after the OSM data is collected and checked
+language: English
+tags: [network analysis, transit, walkability]
+colour: "#0f4c3a"
+thumbnail: thumbnail.webp
+thumbnail_alt: Map of metro lines and walkable areas around stations in Ho Chi Minh City
+sources:
+  - {name: OpenStreetMap contributors, licence: ODbL 1.0, url: "https://www.openstreetmap.org/copyright"}
+downloads: []                        # add data/processed/hcmc_metro.gpkg once it exists

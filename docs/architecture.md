@@ -30,6 +30,13 @@ For [01 building heights](../projects/01-hcmc-building-heights), collected on 26
 | Parks, roads, rivers, ward boundaries | OpenStreetMap | Overpass API | `osm/*.geojson` |
 | Floor counts of known buildings | OpenStreetMap | Overpass API | `reference/osm_building_levels.csv` |
 
+For [02 metro walking areas](../projects/02-hcmc-metro-walk), a draft:
+
+| Data | Source | How | Saved as |
+|---|---|---|---|
+| Line status | News and reference pages, read on 29 December 2026 | Typed into a table with a link per row | `reference/line_status.csv` |
+| Stations, metro lines, walkable streets | OpenStreetMap | `python -m pipeline collect` (OSMnx, Overpass API), not yet run | `osm/*` |
+
 ## How building heights come in
 
 ```mermaid

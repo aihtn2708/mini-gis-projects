@@ -1,0 +1,21 @@
+# Data dictionary
+
+| File or layer | Type | Field | Meaning |
+|---|---|---|---|
+| `raw/reference/line_status.csv` | table | `line`, `section` | Line and stretch |
+| | | `length_km` | Reported length, empty if not found |
+| | | `status` | `operating`, `construction` or `planned` |
+| | | `milestone`, `date_note` | What the date means, and the date as reported |
+| | | `source_url`, `checked_on` | Page it came from, day it was read |
+| `raw/reference/overrides.csv` | table | `name_contains`, `status` | Replaces the OSM status of matching stations and lines |
+| `raw/reference/extra_stations.csv` | table | `name`, `lat`, `lon`, `status` | Stations missing from OSM |
+| `raw/osm/features.geojson` | mixed | OSM tags | As downloaded |
+| `raw/osm/streets.gpkg`, `streets` | line | `u`, `v` | Walkable street segments and their end nodes |
+| `processed/hcmc_metro.gpkg`, `stations` | point | `station_id`, `name`, `status`, `lines`, `walk_km2`, `share_of_circle`, `note` | One per station |
+| `metro_lines` | line | `name`, `status` | Track from OSM |
+| `walk_areas` | polygon | `station_id`, `name`, `status` | Area within the walking distance |
+| `walk_streets` | line | same | Reachable street pieces |
+| `circles_1km` | polygon | same | Straight-line circle, for comparison |
+| `processed/station_coverage.csv` | table | above plus `lat`, `lon`, `entrances_used` | Per-station summary |
+
+Layers from OpenStreetMap stay under ODbL.

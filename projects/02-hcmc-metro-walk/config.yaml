@@ -1,0 +1,15 @@
+# Every choice that shapes the result goes here, not in the code.
+crs: EPSG:32648               # UTM 48N, metres
+bbox: [106.30, 10.33, 107.12, 11.20]    # west, south, east, north for station and line search
+walk:
+  distance_m: 1000            # walking distance along streets
+  street_buffer_m: 50         # each side of a reachable street counts as served
+  max_snap_m: 250             # farthest a station may be from a street
+  entrance_radius_m: 250      # mapped subway entrances this close to a station are start points too
+  fill_holes_under_m2: 20000
+merge_station_m: 300          # same name within this distance = one interchange
+line_near_station_m: 150
+colours:
+  operating: "#1D9E75"
+  construction: "#D85A30"
+  planned: "#7F77DD"
