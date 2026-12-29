@@ -1,7 +1,7 @@
 """Run after `python -m pipeline`."""
 import json
 import geopandas as gpd
-from pipeline.common import CFG, PROCESSED, SITE, STATUSES, has_osm, reference
+from pipeline.common import CFG, OUTPUTS, PROCESSED, SITE, STATUSES, has_osm, reference
 
 
 def test_line_status_table():
@@ -16,6 +16,11 @@ def test_web_files():
     assert len(json.loads((SITE / "data/line_status.json").read_text(encoding="utf8"))) == len(reference("line_status"))
     for name in meta["layers"]:
         assert gpd.read_file(SITE / "data" / f"{name}.geojson").crs == 4326
+
+
+def test_picture():
+    assert (OUTPUTS / "hcmc_metro_walk.png").stat().st_size > 0
+    assert set(reference("line_status").section) <= set(reference("schematic_layout").section)
 
 
 def test_walking_areas():

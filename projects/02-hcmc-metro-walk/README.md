@@ -3,6 +3,11 @@
 **Answer:** not known yet. The pipeline, web map and line status table are ready, but the station and street data
 has not been collected, so no walking area has been computed.
 
+<img src="outputs/hcmc_metro_walk.png" width="640" alt="Schematic of Ho Chi Minh City metro lines: Line 1 open, two sections of Line 2 and the Can Gio line under construction, other lines planned">
+
+The picture is a diagram of line status, not a map. After `collect`, the same pipeline step replaces it with the
+real map of walking areas; update this paragraph and the alt text then.
+
 ## Run it
 
 From this folder:
@@ -31,7 +36,8 @@ project.yaml      card used by the gallery
 config.yaml       walking distance, buffers, colours, search frame
 data/raw/         reference tables now; osm/ after `collect`
 data/processed/   hcmc_metro.gpkg and station_coverage.csv after `collect`
-pipeline/         collect, ingest, process, web
+pipeline/         collect, ingest, process, web, poster
+outputs/          the picture of the result
 qgis/             layer loader
 site/             the web map
 docs/             pipeline, method and data dictionary

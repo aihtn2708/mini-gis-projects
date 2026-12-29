@@ -10,6 +10,12 @@ Small mapping projects. Each one asks a question about a place and answers it wi
 | <img src="projects/01-hcmc-building-heights/thumbnail.webp" width="220" alt=""> | **[How tall is central Ho Chi Minh City?](projects/01-hcmc-building-heights)**<br>Satellite-derived heights for 2023, turned into floors. The densest high-rise area is Đồng Khởi – Nguyễn Huệ, and four fifths of all building area is still 4 floors or lower. | Ho Chi Minh City, Vietnam | raster, building heights, urban form |
 <!-- projects:end -->
 
+### In progress
+
+| | Project | Where it stands |
+|---|---|---|
+| <img src="projects/02-hcmc-metro-walk/outputs/hcmc_metro_walk.png" width="220" alt="Schematic of Ho Chi Minh City metro lines by status"> | **[Who can walk to a metro station in Ho Chi Minh City?](projects/02-hcmc-metro-walk)** | Draft. Line status table, pipeline and web map are ready. Station and street data are not collected yet, so there are no walking areas. |
+
 ## What is inside
 
 | Folder | What it holds |
@@ -26,6 +32,7 @@ Small mapping projects. Each one asks a question about a place and answers it wi
 ```mermaid
 flowchart LR
   A[Open data<br>from the internet] --> B[Python pipeline<br>clean and analyse] --> C[GIS layers<br>GeoTIFF, GeoPackage] --> D[Web map<br>Leaflet]
+  C --> E[Pictures<br>PNG]
 ```
 
 1. **Collect:** raw data is saved in `data/raw` and never edited.
