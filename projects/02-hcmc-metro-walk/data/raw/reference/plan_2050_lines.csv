@@ -1,0 +1,19 @@
+line,route_places,route_note,stations,stations_note,status_summary,first_due,full_due,source_url,checked_on
+1,Bến Thành;Suối Tiên,,14,19.7 km,In commercial service,2024,2024,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+2,Củ Chi;Tham Lương;Bến Thành;Thủ Thiêm;Sân bay Long Thành,North end is at the Tay Ninh province border,,,Ben Thanh to Tham Luong and to Thu Thiem being built; Tham Luong to Cu Chi in paperwork,2030,2030,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+3,Thủ Dầu Một;Lái Thiêu;Hiệp Bình;Bình Thạnh;Tao Đàn;Chợ Lớn;Tân Kiên;An Hạ,,,,North stretch due to start in 2027; west stretch being planned,2030,2045,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+4,Đông Thạnh;Tân Sơn Nhất;Hiệp Phước,Passes through the city centre,30,About,Not started,2035,2035,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+5,Tân Cảng;Bảy Hiền;Chợ Lớn;Đa Phước,,,,Not started,2035,2035,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+6,Tân Sơn Nhất;Phú Hữu;Cát Lái;Phú Mỹ Hưng;Phú Lâm,Inner ring line,,,Tan Son Nhat to Phu Huu due to start in 2027; other half being planned,2030,2035,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+7,Tân Kiên;Tân Cảng,Loops round the south of the city,,,Not started,2035,2035,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+8,An Hạ;Chợ Lớn;Cát Lái;Long Bình,,,,Planned for 2035-2045,2045,2045,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+9,An Hạ;Vĩnh Lộc;Tân Định;Long Phước,"East stage first, then west to An Ha",,,Planned in two stages,2035,2045,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+10,Phú Giáo;Tân Uyên;Thủ Thiêm;Cát Lái,,,,Planned for 2045-2050,2050,2050,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+11,Tân Chánh Hiệp;Suối Tiên,Runs across the north of the city,,,Planned for 2045-2050,2050,2050,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+12,Bến Thành;Cần Giờ,Through the south of the city,,,Being built,2029,2029,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+13,Tân Chánh Hiệp;Bình Tân;Nhà Bè,,,,Planned for 2035-2045,2045,2045,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+14,Phú Thuận;Nhơn Trạch;Bà Rịa;Vũng Tàu,,,,Not started,2035,2035,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+15,Bà Rịa;Long Điền;Đất Đỏ;Hồ Tràm;Bình Châu,Outer-area line,,,Planned,2050,2050,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+16,Củ Chi;Thường Tân;Sông Mây,Northern ring line,,,Planned,2050,2050,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+17,Suối Tiên;TP mới Bình Dương;Bàu Bàng,First stage ends at Binh Duong New City,19,By 2030 stage,Not started,2030,2050,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30
+18,Thủ Dầu Một;Thới Hòa;Long Nguyên;Long Hòa,Outer north-west line,,,Planned,2050,2050,https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html,2026-12-30

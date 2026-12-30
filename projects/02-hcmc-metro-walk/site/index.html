@@ -17,8 +17,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;v
 <div id="map" role="application" aria-label="Map of metro lines and walking areas"></div>
 <div id="text"><h1>Who can walk to a metro station in Ho Chi Minh City?</h1>
 <p id="lead"></p><p id="note" hidden></p>
-<table><thead><tr><th>Line</th><th>Section</th><th>Status</th><th>When</th></tr></thead><tbody id="status"></tbody></table>
-<p>Status as reported on 29 December 2026. Dates for future works often change.</p>
+<table><thead><tr><th>Line</th><th>Section</th><th>Status</th><th>Latest step</th><th>Due</th></tr></thead><tbody id="status"></tbody></table>
+<p>The 18-line plan to 2050. Status as reported up to 30 December 2026. Dates for future works often change.</p>
 <p><a href="../">More GIS projects</a></p></div></main>
 <script src="../shared/leaflet.js"></script>
 <script>{
@@ -31,7 +31,7 @@ const say=t=>{const n=document.getElementById('note');n.textContent=t;n.hidden=f
 Promise.all([get('meta.json'),get('line_status.json')]).then(async([meta,rows])=>{
  for(const r of rows){const tr=el('tr'),state=el('td'),dot=el('span');dot.className='dot';dot.style.background=meta.colours[r.status];
   state.append(dot,r.status);const when=el('td'),a=el('a',r.date_note);a.href=r.source_url;when.append(r.milestone+': ',a);
-  tr.append(el('td',r.line),el('td',r.section+(r.length_km?' ('+r.length_km+' km)':'')),state,when);document.getElementById('status').append(tr)}
+  tr.append(el('td',r.line),el('td',r.section+(r.length_km?' ('+r.length_km+' km)':'')),state,when,el('td',r.target_year));document.getElementById('status').append(tr)}
  document.getElementById('lead').textContent='Metro lines open, under construction and planned, and the area within '+meta.distance_m+' m on foot of each station, measured along streets.';
  if(!meta.has_osm&&!meta.snapshot){say('Stations and walking areas have not been collected yet. The map shows the OpenStreetMap background only.');return}
  if(meta.snapshot){document.getElementById('lead').textContent='Metro lines open, under construction and planned, with station positions from OpenStreetMap.';

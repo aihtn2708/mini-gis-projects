@@ -2,11 +2,20 @@
 
 | File or layer | Type | Field | Meaning |
 |---|---|---|---|
-| `raw/reference/line_status.csv` | table | `line`, `section` | Line and stretch |
+| `raw/reference/line_status.csv` | table | `line`, `section` | Line number in the 2050 plan, and stretch |
 | | | `length_km` | Reported length, empty if not found |
 | | | `status` | `operating`, `construction` or `planned` |
 | | | `milestone`, `date_note` | What the date means, and the date as reported |
-| | | `source_url`, `checked_on` | Page it came from, day it was read |
+| | | `target_year` | Year the VnExpress lookup page gives for the section to be running |
+| | | `source_url`, `checked_on` | Page the status came from, day it was read |
+| `raw/reference/plan_2050_lines.csv` | table | `line` | One row per line, from the panels of the VnExpress lookup page |
+| | | `route_places` | Places the line passes, in order, separated by `;` |
+| | | `route_note` | What the place list alone does not say |
+| | | `stations`, `stations_note` | Station count where given, and what it covers |
+| | | `status_summary` | Progress, reworded in English |
+| | | `first_due`, `full_due` | Year the first stretch and the whole line are due |
+| | | `source_url`, `checked_on` | The lookup page, day it was read |
+| `processed/plan_2050_places.csv` | table | `line`, `seq`, `place` | `route_places` as one row per place |
 | `raw/reference/overrides.csv` | table | `name_contains`, `status` | Replaces the OSM status of matching stations and lines |
 | `raw/reference/extra_stations.csv` | table | `name`, `lat`, `lon`, `status` | Stations missing from OSM |
 | `raw/reference/schematic_layout.csv` | table | `section`, `path`, `label_at` | Positions in the status diagram, not coordinates |

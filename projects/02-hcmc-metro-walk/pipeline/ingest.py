@@ -4,8 +4,18 @@ from . import common, snapshot
 from .osm import parse
 
 
+def places():
+    """One row per line and place, in route order, so the names can be joined or geocoded."""
+    plan = common.reference("plan_2050_lines")
+    table = plan.assign(place=plan.route_places.str.split(";")).explode("place")[["line", "place"]]
+    table.insert(1, "seq", table.groupby("line").cumcount() + 1)
+    common.PROCESSED.mkdir(parents=True, exist_ok=True)
+    table.to_csv(common.PROCESSED / "plan_2050_places.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
+
+
 def run():
     status = common.reference("line_status")
+    places()
     if snapshot.available():
         return f"{len(status)} line sections; {len(snapshot.stations())} stations from the snapshot, no streets"
     if not common.has_osm():

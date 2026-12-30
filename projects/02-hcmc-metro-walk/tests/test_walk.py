@@ -41,7 +41,7 @@ def test_pipeline_on_made_up_data(tmp_path, monkeypatch):
     raw = tmp_path / "raw"
     (raw / "osm").mkdir(parents=True)
     (raw / "reference").mkdir()
-    for name in ("line_status", "overrides", "extra_stations"):
+    for name in ("line_status", "plan_2050_lines", "overrides", "extra_stations"):
         (raw / "reference" / f"{name}.csv").write_bytes((common.RAW / "reference" / f"{name}.csv").read_bytes())
     for name, folder in (("RAW", raw), ("INTERIM", tmp_path / "interim"), ("PROCESSED", tmp_path / "processed"),
                          ("SITE", tmp_path / "site"), ("OUTPUTS", tmp_path / "outputs")):
