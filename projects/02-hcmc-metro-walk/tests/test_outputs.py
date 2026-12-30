@@ -1,6 +1,7 @@
 """Run after `python -m pipeline`."""
 import json
 import geopandas as gpd
+import pandas as pd
 from pipeline import snapshot
 from pipeline.common import CFG, OUTPUTS, PROCESSED, SITE, STATUSES, has_osm, reference
 
@@ -8,7 +9,18 @@ from pipeline.common import CFG, OUTPUTS, PROCESSED, SITE, STATUSES, has_osm, re
 def test_line_status_table():
     t = reference("line_status")
     assert set(t.status) <= set(STATUSES)
+    assert set(t.line) == set(range(1, 19))          # the 2050 plan has Lines 1 to 18
     assert t.source_url.str.startswith("https://").all() and t[["line", "section", "checked_on"]].notna().all().all()
+
+
+def test_plan_lines():
+    plan = reference("plan_2050_lines").set_index("line")
+    assert list(plan.index) == list(range(1, 19))
+    assert (plan.route_places.str.split(";").str.len() >= 2).all() and (plan.first_due <= plan.full_due).all()
+    due = reference("line_status").groupby("line").target_year.agg(["min", "max"])
+    assert (due["min"] == plan.first_due).all() and (due["max"] == plan.full_due).all()     # both tables agree
+    places = pd.read_csv(PROCESSED / "plan_2050_places.csv")
+    assert len(places) == plan.route_places.str.split(";").str.len().sum()
 
 
 def test_web_files():

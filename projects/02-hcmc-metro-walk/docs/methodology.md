@@ -23,4 +23,17 @@ On an artificial 50 m grid the walk ends at exactly 1000 m, and the area is clos
 - Stations not yet built are measured on today's streets.
 - Crossing difficulty, footpath quality, heat and flooding are ignored.
 - It measures area, not the number of residents.
-- Line status is as reported on 29 December 2026. Reports disagree on the start of Line 6.
+- Line status is as reported on 29 or 30 December 2026 (`checked_on`). Reports disagree on the start of Line 6 and on
+  the opening year of Line 12.
+
+## Line table and diagram
+
+- Lines are numbered as in the 2025-2050 master plan. Older reports number some differently: the Binh Duong New City
+  line they call Line 1 is Line 17 here, and Thu Dau Mot - Tao Dan is Line 3.
+- The plan's decision text was not read; numbers, routes and dates come from press reports of it.
+- `plan_2050_lines.csv` was read by hand from the 18 line panels of the VnExpress lookup page. Its map shapes were not
+  collected: the page calls its drawings illustrative, and they are the publisher's work. Place names are not
+  coordinates, and many of them are wards rather than stations.
+- `length_km` is filled only where a source gave it. For Lines 15, 16 and 18 no completion date was given, so the
+  plan's 2050 end date is used.
+- Diagram positions were placed by hand with the centre enlarged. They are not coordinates.

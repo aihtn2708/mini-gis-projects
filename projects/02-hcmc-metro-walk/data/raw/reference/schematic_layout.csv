@@ -1,11 +1,26 @@
 section,path,label_at
-Ben Thanh - Suoi Tien,32 33;38 36;50 45,44 40.5
-Ben Thanh - Tham Luong,32 33;27 38;21 43,23.7 40.7
-Ben Thanh - Thu Thiem,32 33;41 30,37 30.8
-Ben Thanh - Can Gio,32 33;35 24;39 12;42 4,37 18
-Binh Duong New City - Suoi Tien,50 45;45 52;40 60,45 52
-Thu Dau Mot - Tao Dan,30 59;34 51;36 40;30 34.5,34 51
-Tan Son Nhat - Phu Huu,23 37;30 40;40 40;48 35,33 40
-Thu Thiem - Long Thanh,41 30;52 27;62 24,52 27
-Dong Thanh - Hiep Phuoc,25 52;28 44;32 33;33 22;34 14,28 45
-Tham Luong - An Ha - Northwest urban area,21 43;15 49;8 55,15 49
+Ben Thanh - Suoi Tien,0.0 0.0;13.3 14.0;26.3 24.9,19.8 19.4
+Ben Thanh - Tham Luong,0.0 0.0;-20.1 8.9;-21.8 19.1,-21.0 14.0
+Ben Thanh - Thu Thiem,0.0 0.0;18.7 -1.0,9.3 -0.5
+Tham Luong - Cu Chi - Tay Ninh border,-21.8 19.1;-33.2 33.7;-42.1 37.4,-42.1 37.4
+Thu Thiem - Long Thanh airport,18.7 -1.0;51.0 -0.2,51.0 -0.2
+Thu Dau Mot - Tao Dan,-9.2 40.5;0.5 34.1;9.3 23.9;6.2 17.4;-13.4 3.0,0.5 34.1
+Tao Dan - Cho Lon - An Ha,-13.4 3.0;-19.5 -9.5;-28.5 -17.1;-38.4 3.8,-28.5 -17.1
+Dong Thanh - Hiep Phuoc,-14.8 31.8;-14.7 18.1;0.0 0.0;11.7 -34.6,11.7 -34.6
+Tan Cang - Cho Lon - Da Phuoc,13.3 14.0;-20.1 8.9;-19.5 -9.5;-9.9 -30.9,-9.9 -30.9
+Tan Son Nhat - Phu Huu,-14.7 18.1;29.9 6.5,7.6 12.3
+Phu Huu - Phu My Hung - Tan Son Nhat (rest of ring),29.9 6.5;26.5 -5.6;5.4 -20.0;-24.9 -6.9;-14.7 18.1,-9.8 -13.4
+Tan Kien - south side - Tan Cang,-28.5 -17.1;-17.3 -23.3;17.9 -21.3;13.3 14.0,0.3 -22.3
+An Ha - Cho Lon - Long Binh,-38.4 3.8;-19.5 -9.5;26.5 -5.6;31.2 22.2,28.9 8.3
+Tan Dinh - Long Phuoc,-5.4 13.8;36.8 9.3,36.8 9.3
+An Ha - Vinh Loc - Tan Dinh,-38.4 3.8;-32.4 10.6;-5.4 13.8,-35.4 7.2
+Phu Giao - Thu Thiem - Cat Lai,11.9 61.3;14.6 46.3;18.7 -1.0;26.5 -5.6,11.9 61.3
+Tan Chanh Hiep - Suoi Tien,-20.3 25.3;5.9 30.9;26.3 24.9,5.9 30.9
+Ben Thanh - Can Gio,0.0 0.0;11.1 -30.0;32.5 -47.4,32.5 -47.4
+Tan Chanh Hiep - Binh Tan - Nha Be,-20.3 25.3;-29.5 -4.9;9.2 -28.3,9.2 -28.3
+Phu Thuan - Nhon Trach - Vung Tau,14.9 -17.1;38.9 -14.1;54.4 -31.8;42.9 -48.1,42.9 -48.1
+Ba Ria - Ho Tram - Binh Chau,54.4 -31.8;59.0 -31.7;69.4 -25.2;75.7 -18.2,75.7 -18.2
+Cu Chi - Thuong Tan - Song May,-33.2 33.7;22.8 45.4;41.9 31.8,41.9 31.8
+Binh Duong New City - Suoi Tien,26.3 24.9;-1.3 47.5,12.5 36.2
+Binh Duong New City - Bau Bang,-1.3 47.5;-8.2 60.0,-8.2 60.0
+Thu Dau Mot - Long Nguyen - Long Hoa,-9.2 40.5;-14.7 48.5;-18.4 56.4;-26.7 61.0,-26.7 61.0

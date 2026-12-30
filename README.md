@@ -14,7 +14,7 @@ Small mapping projects. Each one asks a question about a place and answers it wi
 
 | | Project | Where it stands |
 |---|---|---|
-| <img src="projects/02-hcmc-metro-walk/outputs/hcmc_metro_walk.png" width="220" alt="Schematic of Ho Chi Minh City metro lines by status"> | **[Who can walk to a metro station in Ho Chi Minh City?](projects/02-hcmc-metro-walk)** | Draft. Line status table, pipeline and web map are ready. Station and street data are not collected yet, so there are no walking areas. |
+| <img src="projects/02-hcmc-metro-walk/outputs/hcmc_metro_walk.png" width="220" alt="Schematic of the 18 metro lines planned in Ho Chi Minh City to 2050: Line 1 open, two sections of Line 2 and Line 12 to Can Gio under construction, the rest planned"> | **[Who can walk to a metro station in Ho Chi Minh City?](projects/02-hcmc-metro-walk)** | Draft. The 18-line plan table, Line 1 station positions, pipeline and web map are ready. Street data is not collected yet, so there are no walking areas. |
 
 ## What is inside
 

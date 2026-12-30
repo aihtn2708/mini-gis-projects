@@ -16,7 +16,7 @@ LABELS = {"operating": "Open", "construction": "Under construction", "planned": 
 
 def legend(ax):
     keys = [Line2D([], [], color=CFG["colours"][s], lw=4, label=LABELS[s],
-                   linestyle=(0, (2, 1)) if s == "planned" and not common.has_osm() else "-") for s in STATUSES]
+                   linestyle="-") for s in STATUSES]
     ax.legend(handles=keys, loc="lower right", frameon=False, fontsize=11)
 
 
@@ -42,6 +42,12 @@ def walking_map(ax):
     return title, f"{len(areas)} stations. Data © OpenStreetMap contributors, ODbL{when}."
 
 
+# one colour per plan line, 1 to 18; status is shown by the line style
+LINE_COLOURS = ["#00875a", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#ff7f0e", "#7f7f7f", "#bcbd22", "#17becf",
+                "#1f77b4", "#a05000", "#e6a700", "#006d77", "#3a3a98", "#b5838d", "#556b2f", "#c2185b", "#4a6fa5"]
+STYLES = {"operating": {"lw": 9}, "construction": {"lw": 5.5}, "planned": {"lw": 2.8, "linestyle": (0, (3, 1.2))}}
+
+
 def status_diagram(ax):
     table = common.reference("line_status")
     layout = common.reference("schematic_layout").set_index("section")
@@ -52,23 +58,30 @@ def status_diagram(ax):
     for r in table.sort_values("status", key=lambda s: s.map(STATUSES.index), ascending=False).itertuples():
         at = layout.loc[r.section]
         xs, ys = zip(*points(at.path))
-        colour = CFG["colours"][r.status]
-        ax.plot(xs, ys, color=colour, lw=6, solid_capstyle="round", solid_joinstyle="round",
-                linestyle=(0, (2, 1.3)) if r.status == "planned" else "-")
-        ax.plot([xs[0], xs[-1]], [ys[0], ys[-1]], "o", ms=8, mfc="white", mec=colour, mew=2.5, ls="none", zorder=3)
+        colour = LINE_COLOURS[(int(r.line) - 1) % len(LINE_COLOURS)]
+        rank = 4 - STATUSES.index(r.status)
+        ax.plot(xs, ys, color=colour, solid_capstyle="round", solid_joinstyle="round", zorder=rank / 2,
+                **STYLES[r.status])
+        if r.status == "construction":                     # white centre stripe
+            ax.plot(xs, ys, color="white", lw=1.4, zorder=rank / 2 + .1)
         lx, ly = points(at.label_at)[0]
-        ax.text(lx, ly, str(r.line).replace("Airport link", "AL").replace("Can Gio", "CG"), ha="center", va="center",
-                fontsize=10, zorder=4, bbox={"boxstyle": "circle,pad=.3", "fc": "white", "ec": colour, "lw": 2})
+        ax.text(lx, ly, str(r.line), ha="center", va="center", fontsize=9, fontweight="bold", zorder=6,
+                bbox={"boxstyle": "circle,pad=.25", "fc": "white", "ec": colour, "lw": 2})
     for place in common.reference("schematic_places").itertuples():
-        ax.text(place.x, place.y, place.name, fontsize=10.5, va="center", zorder=4)
-    ax.plot(32, 33, "o", ms=14, mfc="white", mec="black", mew=2, zorder=5)
-    ax.text(30.5, 30.3, "Ben Thanh", fontsize=11.5, fontweight="bold", ha="right", zorder=5)
-    ax.set_xlim(0, 68)
-    ax.set_ylim(0, 64)
+        centre = place.name == "Ben Thanh"
+        ax.plot(place.x, place.y, "o", ms=11 if centre else 5, mfc="white", mec="black", mew=1.5 if centre else 1,
+                zorder=5)
+        ax.annotate(place.name, (place.x, place.y), xytext=(-8, -13) if centre else (0, 9), textcoords="offset points",
+                    ha="right" if centre else "center", fontsize=11 if centre else 9,
+                    fontweight="bold" if centre else "normal", zorder=7,
+                    bbox={"fc": "white", "ec": "none", "alpha": .75, "pad": .5})
+    ax.margins(.05)
     ax.set_aspect("equal")
-    checked = table.checked_on.max()
-    return ("Ho Chi Minh City metro: line status",
-            f"Schematic, not to scale. Walking areas are not computed yet. Status as reported on {checked}.")
+    keys = [Line2D([], [], color="#444444", label=LABELS[s], **STYLES[s]) for s in STATUSES]
+    ax.legend(handles=keys, loc="lower left", frameon=False, fontsize=11, handlelength=3.5)
+    return ("Ho Chi Minh City: 18 metro lines planned to 2050",
+            f"Schematic, not to scale: lines join the places named in each route, not real alignments. "
+            f"The centre is enlarged.\nWalking areas are not computed yet. Status as reported on {table.checked_on.max()}.")
 
 
 def run():
@@ -77,10 +90,11 @@ def run():
     stations_png.unlink(missing_ok=True)
     if snapshot.available():
         snapshot.picture(stations_png)
-    fig, ax = plt.subplots(figsize=(10, 10))
+    fig, ax = plt.subplots(figsize=(12, 12) if not common.has_osm() else (10, 10))
     title, note = (walking_map if common.has_osm() else status_diagram)(ax)
     ax.axis("off")
-    legend(ax)
+    if common.has_osm():
+        legend(ax)
     fig.suptitle(title, x=.06, y=.965, ha="left", fontsize=20, fontweight="bold")
     fig.text(.06, .915, note, fontsize=11.5, color="#444444")
     fig.subplots_adjust(left=.03, right=.97, top=.89, bottom=.03)
